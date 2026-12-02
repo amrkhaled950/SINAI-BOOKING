@@ -254,6 +254,37 @@ INSERT INTO public.apartments (
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 
+-- Seed Mashraba 1-2BR Chalet (chalet-mashraba-2br)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'Mashraba 1–2BR Chalet (1–4 Guests)',
+    'شاليه مشربه — غرفة أو غرفتين منفصلتين (1–4 أفراد)',
+    'chalet-mashraba-2br',
+    'Dahab - Mashraba',
+    'دهب - المشربة',
+    '1–2 BEDROOM CHALET',
+    'شاليه غرفة / غرفتين',
+    40, 2000, 1200, 60000, 4,
+    'Warm boho-styled chalet in Mashraba, Dahab available as 1 Bedroom (1–2 guests: 2,000 EGP) or 2 Separate Bedrooms (3–4 guests: 3,000 EGP). Equipped with air conditioning, private bathroom with shower & water heater, LCD TV, full kitchen, and high-speed Wi-Fi.',
+    'شاليه دافئ بتصميم بوهيمي أنيق في المشربة بدهب متاح بنظام غرفة واحدة (فرد أو اثنين: 2,000 جم) أو غرفتين منفصلتين (3 أو 4 أفراد: 3,000 جم). مجهز بتكييف هواء، حمام خاص بشاور وسخان، شاشة LCD، مطبخ كامل، وواي فاي سريع.',
+    ARRAY[
+        '/images/chalet-mashraba-2br-1.jpg',
+        '/images/chalet-mashraba-2br-2.jpg',
+        '/images/chalet-mashraba-2br-8.jpg',
+        '/images/chalet-mashraba-2br-3.jpg',
+        '/images/chalet-mashraba-2br-4.jpg',
+        '/images/chalet-mashraba-2br-5.jpg',
+        '/images/chalet-mashraba-2br-6.jpg',
+        '/images/chalet-mashraba-2br-7.jpg'
+    ],
+    ARRAY['1 or 2 Separate Bedrooms', 'Up to 4 Guests', 'Air Conditioning', 'Private Bathroom / Shower / Water Heater', 'LCD TV', 'Equipped Kitchen', 'High-Speed Wi-Fi', 'Prime Mashraba Location'],
+    ARRAY['غرفة أو غرفتين منفصلتين', 'يسع من فرد حتى 4 أفراد', 'تكييف هواء', 'حمام / شاور / سخان', 'شاشة LCD', 'مطبخ مجهز', 'واي فاي سريع', 'موقع مميز في المشربة'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
 -- ==========================================================
 -- 2. جدول حجوزات الشقق والإقامة (Apartment Bookings)
 -- ==========================================================

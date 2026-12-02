@@ -51,6 +51,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
     : (selectedApartment?.title || 'Mashraba duplex (Studio 1)')
   const roomCode = selectedApartment?.code || 'Studio 1'
   const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
+  const isChalet2BR = roomCode === 'chalet-mashraba-2br' || selectedApartment?.id === 'chalet-mashraba-2br'
   const baseDailyPriceUsd = Number(selectedApartment?.price_usd) || 40
   const baseDailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
@@ -88,12 +89,16 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const [nationality, setNationality] = useState('egyptian') // 'egyptian' | 'foreign'
   const [guests, setGuests] = useState(2) // 1, 2, 3, 4
 
-  // Tiered pricing for Mashraba Chalet (1-2 guests: 2000 EGP, 3 guests: 2500 EGP, 4 guests: 3000 EGP)
+  // Tiered pricing for Mashraba Chalets
   const dailyPriceEgp = isChalet
     ? (guests >= 4 ? 3000 : guests === 3 ? 2500 : 2000)
+    : isChalet2BR
+    ? (guests >= 3 ? 3000 : 2000)
     : baseDailyPriceEgp
   const dailyPriceUsd = isChalet
     ? (guests >= 4 ? 60 : guests === 3 ? 50 : 40)
+    : isChalet2BR
+    ? (guests >= 3 ? 60 : 40)
     : baseDailyPriceUsd
   const [children, setChildren] = useState(0) // 0, 1, 2
   const [guestName, setGuestName] = useState('')
@@ -436,6 +441,18 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                     {isAr ? `حتى ${maxGuests} أفراد` : `Max ${maxGuests} guests`}
                   </span>
                 </div>
+
+                {isChalet2BR && stayType === 'daily' && (
+                  <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] flex flex-wrap items-center justify-between gap-1.5">
+                    <span className={guests <= 2 ? 'font-bold text-[#183B33]' : ''}>
+                      {isAr ? 'غرفة (1–2 فرد): 2,000 جم' : '1BR (1–2 guests): 2,000 EGP'}
+                    </span>
+                    <span className="text-[#D5CBB8]">•</span>
+                    <span className={guests >= 3 ? 'font-bold text-[#183B33]' : ''}>
+                      {isAr ? 'غرفتين منفصلتين (3–4 أفراد): 3,000 جم' : '2 Separate BR (3–4 guests): 3,000 EGP'}
+                    </span>
+                  </div>
+                )}
 
                 {isChalet && stayType === 'daily' && (
                   <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] flex flex-wrap items-center justify-between gap-1.5">

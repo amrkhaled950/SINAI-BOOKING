@@ -142,6 +142,34 @@ const routes = [
     url: 'https://sinaibooking.com/rooms/room5'
   },
   {
+    path: 'room/chalet-mashraba-2br',
+    title: 'Mashraba 1–2BR Chalet (1–4 Guests) — Sinai Booking | شاليه مشربه غرفة أو غرفتين دهب',
+    description: 'Warm boho chalet in Mashraba, Dahab · 1BR (1–2 guests: 2,000 EGP) or 2 Separate BR (3–4 guests: 3,000 EGP) · A/C, Bath/Shower/Heater, LCD TV, Kitchen & Wi-Fi.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba-2br.jpg',
+    url: 'https://sinaibooking.com/room/chalet-mashraba-2br'
+  },
+  {
+    path: 'rooms/chalet-mashraba-2br',
+    title: 'Mashraba 1–2BR Chalet (1–4 Guests) — Sinai Booking | شاليه مشربه غرفة أو غرفتين دهب',
+    description: 'Warm boho chalet in Mashraba, Dahab · 1BR (1–2 guests: 2,000 EGP) or 2 Separate BR (3–4 guests: 3,000 EGP) · A/C, Bath/Shower/Heater, LCD TV, Kitchen & Wi-Fi.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba-2br.jpg',
+    url: 'https://sinaibooking.com/rooms/chalet-mashraba-2br'
+  },
+  {
+    path: 'room/room6',
+    title: 'Mashraba 1–2BR Chalet (1–4 Guests) — Sinai Booking | شاليه مشربه غرفة أو غرفتين دهب',
+    description: 'Warm boho chalet in Mashraba, Dahab · 1BR (1–2 guests: 2,000 EGP) or 2 Separate BR (3–4 guests: 3,000 EGP) · A/C, Bath/Shower/Heater, LCD TV, Kitchen & Wi-Fi.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba-2br.jpg',
+    url: 'https://sinaibooking.com/room/room6'
+  },
+  {
+    path: 'rooms/room6',
+    title: 'Mashraba 1–2BR Chalet (1–4 Guests) — Sinai Booking | شاليه مشربه غرفة أو غرفتين دهب',
+    description: 'Warm boho chalet in Mashraba, Dahab · 1BR (1–2 guests: 2,000 EGP) or 2 Separate BR (3–4 guests: 3,000 EGP) · A/C, Bath/Shower/Heater, LCD TV, Kitchen & Wi-Fi.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba-2br.jpg',
+    url: 'https://sinaibooking.com/rooms/room6'
+  },
+  {
     path: 'room/studio-2',
     title: '2BR Boho Stone House & Private Roof — Sinai Booking | بيت واستوديو بوهو دهب',
     description: 'Authentic 2BR boho stone house & private roof between Lighthouse & Assala · 2 AC Bedrooms, Garden & Fire Pit, Mountain Roof · $60 / 3,000 EGP. حتى 5 أفراد دهب.',

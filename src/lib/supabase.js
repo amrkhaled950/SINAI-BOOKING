@@ -312,6 +312,54 @@ export const DEFAULT_APARTMENTS = [
       'موقع مميز في المشربة'
     ],
     is_available: true,
+  },
+  {
+    id: 'chalet-mashraba-2br',
+    title: 'Mashraba 1–2BR Chalet (1–4 Guests)',
+    title_ar: 'شاليه مشربه — غرفة أو غرفتين منفصلتين (1–4 أفراد)',
+    code: 'chalet-mashraba-2br',
+    location: 'Dahab - Mashraba',
+    location_ar: 'دهب - المشربة',
+    badge: '1–2 BEDROOM CHALET',
+    badge_ar: 'شاليه غرفة / غرفتين',
+    price_usd: 40,
+    price_egp: 2000,
+    monthly_usd: 1200,
+    monthly_egp: 60000,
+    max_guests: 4,
+    description: 'Warm boho-styled chalet in Mashraba, Dahab available as 1 Bedroom (1–2 guests: 2,000 EGP) or 2 Separate Bedrooms (3–4 guests: 3,000 EGP). Equipped with air conditioning, private bathroom with shower & water heater, LCD TV, full kitchen, and high-speed Wi-Fi.',
+    description_ar: 'شاليه دافئ بتصميم بوهيمي أنيق في المشربة بدهب متاح بنظام غرفة واحدة (فرد أو اثنين: 2,000 جم) أو غرفتين منفصلتين (3 أو 4 أفراد: 3,000 جم). مجهز بتكييف هواء، حمام خاص بشاور وسخان، شاشة LCD، مطبخ كامل، وواي فاي سريع.',
+    images: [
+      '/images/chalet-mashraba-2br-1.jpg',
+      '/images/chalet-mashraba-2br-2.jpg',
+      '/images/chalet-mashraba-2br-8.jpg',
+      '/images/chalet-mashraba-2br-3.jpg',
+      '/images/chalet-mashraba-2br-4.jpg',
+      '/images/chalet-mashraba-2br-5.jpg',
+      '/images/chalet-mashraba-2br-6.jpg',
+      '/images/chalet-mashraba-2br-7.jpg'
+    ],
+    amenities: [
+      '1 or 2 Separate Bedrooms',
+      'Up to 4 Guests',
+      'Air Conditioning',
+      'Private Bathroom / Shower / Water Heater',
+      'LCD TV',
+      'Equipped Kitchen',
+      'High-Speed Wi-Fi',
+      'Prime Mashraba Location'
+    ],
+    amenities_ar: [
+      'غرفة أو غرفتين منفصلتين',
+      'يسع من فرد حتى 4 أفراد',
+      'تكييف هواء',
+      'حمام / شاور / سخان',
+      'شاشة LCD',
+      'مطبخ مجهز',
+      'واي فاي سريع',
+      'موقع مميز في المشربة'
+    ],
+    is_available: true,
   }
 ]
 

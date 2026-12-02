@@ -37,6 +37,9 @@ function getApartmentFromUrl() {
   const hash = (window.location.hash || '').toLowerCase()
   const search = (window.location.search || '').toLowerCase()
 
+  if (path.includes('chalet-mashraba-2br') || hash.includes('chalet-mashraba-2br') || search.includes('chalet-mashraba-2br') || path.includes('room6') || hash.includes('room6') || search.includes('room6') || path.includes('2br-chalet')) {
+    return DEFAULT_APARTMENTS.find(a => a.code === 'chalet-mashraba-2br' || a.id === 'chalet-mashraba-2br') || DEFAULT_APARTMENTS[5]
+  }
   if (path.includes('chalet') || hash.includes('chalet') || search.includes('chalet') || path.includes('room5') || hash.includes('room5') || search.includes('room5')) {
     return DEFAULT_APARTMENTS.find(a => a.code === 'chalet-mashraba' || a.id === 'chalet-mashraba') || DEFAULT_APARTMENTS[4]
   }
