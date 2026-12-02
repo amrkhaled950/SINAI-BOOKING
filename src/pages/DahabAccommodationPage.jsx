@@ -47,9 +47,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
     return () => { isMounted = false }
   }, [])
 
-  // Order apartments: Studio 1 first, Poolside Chalet second, 1-2BR Chalet third, followed by 3BR Luxury Villa, 2BR Boho Stone House, then Mashraba Family Studio
+  // Order apartments: Studio 1 (1), Poolside Chalet (2), 1-2BR Chalet (3), Mashraba Family Studio (4), 3BR Luxury Villa (5), 2BR Boho Stone House (6)
   const sortedApartments = [...apartments].sort((a, b) => {
-    const order = { 'studio-1': 1, 'chalet-mashraba': 2, 'chalet-mashraba-2br': 3, 'villa-mashraba': 4, 'studio-2': 5, 'studio-mashraba': 6 }
+    const order = { 'studio-1': 1, 'chalet-mashraba': 2, 'chalet-mashraba-2br': 3, 'studio-mashraba': 4, 'villa-mashraba': 5, 'studio-2': 6 }
     const orderA = order[a.code] || order[a.id] || 99
     const orderB = order[b.code] || order[b.id] || 99
     return orderA - orderB
