@@ -52,6 +52,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const roomCode = selectedApartment?.code || 'Studio 1'
   const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
   const isChalet2BR = roomCode === 'chalet-mashraba-2br' || selectedApartment?.id === 'chalet-mashraba-2br'
+  const isWhatsAppOnly = roomCode === 'studio-mashraba' || selectedApartment?.id === 'studio-mashraba'
   const baseDailyPriceUsd = Number(selectedApartment?.price_usd) || 40
   const baseDailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
@@ -775,11 +776,11 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                   <label className="block text-xs font-semibold text-[#22211F] mb-1.5">
                     {isAr ? 'طريقة الدفع' : 'Payment method'}
                   </label>
-                  <div className="grid grid-cols-3 gap-1.5">
+                  <div className={`grid gap-1.5 ${isWhatsAppOnly ? 'grid-cols-2' : 'grid-cols-3'}`}>
                     {[
                       { id: 'wallet', labelEn: 'Mobile Wallet', labelAr: 'محفظة كاش', icon: '📱' },
                       { id: 'instapay', labelEn: 'InstaPay', labelAr: 'انستاباي', icon: '⚡' },
-                      { id: 'card', labelEn: 'Pay online card', labelAr: 'دفع بالفيزا', icon: '💳' },
+                      ...(!isWhatsAppOnly ? [{ id: 'card', labelEn: 'Pay online card', labelAr: 'دفع بالفيزا', icon: '💳' }] : []),
                     ].map((pm) => (
                       <button
                         key={pm.id}
@@ -850,7 +851,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                     <Lock size={18} className="text-red-600" />
                     <span>{isAr ? 'عذراً، هذا الميعاد محجوز ومغلق بالفعل' : 'Dates Already Booked - Please Select Other Dates'}</span>
                   </button>
-                ) : paymentMethod === 'card' ? (
+                ) : (!isWhatsAppOnly && paymentMethod === 'card') ? (
                   <div className="space-y-2.5">
                     <button
                       type="button"
@@ -1045,7 +1046,7 @@ ${notes ? `• Special requests: ${notes}\n` : ''}Please let me know availabilit
                     className="btn-shimmer w-full inline-flex items-center justify-center gap-2 py-4 px-6 bg-[#25D366] hover:bg-[#20BA5A] text-white text-base font-semibold rounded-full shadow-md hover:shadow-xl hover:scale-102 transition-all active:scale-95 cursor-pointer"
                   >
                     <MessageCircle size={20} className="fill-white" />
-                    <span>{isAr ? 'ابعت طلب الحجز ع الواتساب' : 'Send via WhatsApp'}</span>
+                    <span>{isAr ? 'ابعت طلب الحجز ع الواتساب' : (isWhatsAppOnly ? 'Send request via WhatsApp' : 'Send via WhatsApp')}</span>
                   </a>
                 )}
 
