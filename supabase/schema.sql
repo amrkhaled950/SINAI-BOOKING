@@ -44,7 +44,7 @@ INSERT INTO public.apartments (
     'دهب - المشربة',
     'DUPLEX APARTMENT',
     'استوديو دوبلكس',
-    40, 2000, 1200, 60000, 3,
+    40, 2000, 1200, 60000, 2,
     'Comfortable duplex loft, sea view, AC and private bathroom with cozy living area and wooden staircase.',
     'غرفة دوبلكس مريحة، إطلالة بحرية، تكييف وحمام خاص، مع ركن معيشة فندقي مودرن ودرج خشبي للدور العلوي.',
     ARRAY[

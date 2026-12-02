@@ -54,8 +54,8 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const dailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
   const monthlyPriceEgp = Number(selectedApartment?.monthly_egp) || 60000
-  const maxGuests = Number(selectedApartment?.max_guests) || 3
-  const guestOptions = Array.from({ length: Math.max(3, maxGuests) }, (_, i) => i + 1)
+  const maxGuests = Number(selectedApartment?.max_guests) || 2
+  const guestOptions = Array.from({ length: Math.max(1, maxGuests) }, (_, i) => i + 1)
 
   const [activePhoto, setActivePhoto] = useState(0)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -261,7 +261,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
               {roomTitle}
             </h1>
             <p className="text-sm sm:text-base text-[#6C6963] pt-1">
-              {isAr ? `حتى ${selectedApartment?.max_guests || 3} أفراد • ${selectedApartment?.location_ar || 'المشربة، دهب'}` : `Upto ${selectedApartment?.max_guests || 3} person accommodation • ${selectedApartment?.location || 'Mashraba, Dahab'}`}
+              {isAr ? `حتى ${selectedApartment?.max_guests || 2} أفراد • ${selectedApartment?.location_ar || 'المشربة، دهب'}` : `Upto ${selectedApartment?.max_guests || 2} person accommodation • ${selectedApartment?.location || 'Mashraba, Dahab'}`}
             </p>
           </div>
 

@@ -33,7 +33,7 @@ export const DEFAULT_APARTMENTS = [
     price_egp: 2000,
     monthly_usd: 1200,
     monthly_egp: 60000,
-    max_guests: 3,
+    max_guests: 2,
     description: 'Comfortable duplex loft, sea view, AC and private bathroom with cozy living area and wooden staircase.',
     description_ar: 'غرفة دوبلكس مريحة، إطلالة بحرية، تكييف وحمام خاص، مع ركن معيشة فندقي مودرن ودرج خشبي للدور العلوي.',
     images: [
