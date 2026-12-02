@@ -56,7 +56,9 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
     roomCode === 'studio-mashraba' ||
     selectedApartment?.id === 'studio-mashraba' ||
     roomCode === 'villa-mashraba' ||
-    selectedApartment?.id === 'villa-mashraba'
+    selectedApartment?.id === 'villa-mashraba' ||
+    roomCode === 'studio-2' ||
+    selectedApartment?.id === 'studio-2'
   const baseDailyPriceUsd = Number(selectedApartment?.price_usd) || 40
   const baseDailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
