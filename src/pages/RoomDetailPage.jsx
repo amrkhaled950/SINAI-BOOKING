@@ -52,7 +52,11 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const roomCode = selectedApartment?.code || 'Studio 1'
   const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
   const isChalet2BR = roomCode === 'chalet-mashraba-2br' || selectedApartment?.id === 'chalet-mashraba-2br'
-  const isWhatsAppOnly = roomCode === 'studio-mashraba' || selectedApartment?.id === 'studio-mashraba'
+  const isWhatsAppOnly =
+    roomCode === 'studio-mashraba' ||
+    selectedApartment?.id === 'studio-mashraba' ||
+    roomCode === 'villa-mashraba' ||
+    selectedApartment?.id === 'villa-mashraba'
   const baseDailyPriceUsd = Number(selectedApartment?.price_usd) || 40
   const baseDailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
