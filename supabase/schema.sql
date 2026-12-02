@@ -167,16 +167,16 @@ INSERT INTO public.apartments (
     price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
     description, description_ar, images, amenities, amenities_ar, is_available
 ) VALUES (
-    'Mashraba Family Studio (Up to 4 Guests)',
-    'ستوديو المشربة العائلي (يسع حتى 4 أفراد)',
+    'Mashraba Family Studio (Up to 3 Guests)',
+    'ستوديو المشربة العائلي (يسع حتى 3 أفراد)',
     'studio-mashraba',
     'Dahab - Mashraba',
     'دهب - المشربة',
     'COZY FAMILY STUDIO',
     'ستوديو عائلي',
-    50, 2500, 1100, 55000, 4,
-    'Cozy family studio in prime Mashraba, Dahab. Accommodates up to 4 guests with 2 comfortable beds plus an American sofa bed, air conditioning, private bathroom with water heater, fully equipped kitchenette, and high-speed Wi-Fi.',
-    'ستوديو عائلي هادئ ومريح في قلب المشربة بدهب يسع حتى 4 أفراد. يضم 2 سرير مريح بالإضافة لكنبة أمريكي، تكييف هواء سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل، وإنترنت واي فاي سريع.',
+    50, 2500, 1100, 55000, 3,
+    'Cozy family studio in prime Mashraba, Dahab. Accommodates up to 3 guests with 2 comfortable beds plus an American sofa bed, air conditioning, private bathroom with water heater, fully equipped kitchenette, and high-speed Wi-Fi.',
+    'ستوديو عائلي هادئ ومريح في قلب المشربة بدهب يسع حتى 3 أفراد. يضم 2 سرير مريح بالإضافة لكنبة أمريكي، تكييف هواء سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل، وإنترنت واي فاي سريع.',
     ARRAY[
         '/images/studio-mashraba-1.jpg',
         '/images/studio-mashraba-2.jpg',
@@ -212,8 +212,8 @@ INSERT INTO public.apartments (
         '/images/studio-mashraba-32.jpg',
         '/images/studio-mashraba-33.jpg'
     ],
-    ARRAY['Up to 4 Guests', '2 Beds + American Sofa Bed', 'Air Conditioning', 'Private Bathroom & Water Heater', 'Equipped Kitchenette', 'High-Speed Wi-Fi', 'Prime Mashraba Location'],
-    ARRAY['يسع حتى 4 أفراد', '2 سرير مريح + كنبة أمريكي', 'تكييف هواء سبليت', 'حمام خاص وسخان مياه', 'مطبخ مجهز متكامل', 'إنترنت واي فاي سريع ومجاني', 'موقع مميز في قلب المشربة'],
+    ARRAY['Up to 3 Guests', '2 Beds + American Sofa Bed', 'Air Conditioning', 'Private Bathroom & Water Heater', 'Equipped Kitchenette', 'High-Speed Wi-Fi', 'Prime Mashraba Location'],
+    ARRAY['يسع حتى 3 أفراد', '2 سرير مريح + كنبة أمريكي', 'تكييف هواء سبليت', 'حمام خاص وسخان مياه', 'مطبخ مجهز متكامل', 'إنترنت واي فاي سريع ومجاني', 'موقع مميز في قلب المشربة'],
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 

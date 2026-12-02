@@ -256,7 +256,7 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               : isStudio2
               ? (isAr ? 'بيت واستوديو بوهو غرفتين وروف خاص' : 'Meet the 2BR Boho Stone House & Private Roof')
               : isStudioMashraba
-              ? (isAr ? 'ستوديو المشربة العائلي (يسع حتى 4 أفراد)' : 'Meet the Mashraba Family Studio')
+              ? (isAr ? 'ستوديو المشربة العائلي (يسع حتى 3 أفراد)' : 'Meet the Mashraba Family Studio')
               : (isAr ? (apt.title_ar || page.place.title) : (apt.title || page.place.title))
 
             const sectionSubtitle = isChalet
@@ -268,7 +268,7 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               : isStudio2
               ? (isAr ? 'بين اللايت هاوس والعصلة · غرفتين نوم مكيفتين، حديقة خاصة، كانون نار وروف ببرجولة خشبية وإطلالة جبلية.' : 'Between Lighthouse & Assala · 2 AC Bedrooms, Private Garden & Rooftop Mountain Views.')
               : isStudioMashraba
-              ? (isAr ? 'المشربة · 2 سرير مريح وكنبة أمريكي، تكييف سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل وإنترنت واي فاي سريع.' : 'Mashraba · Up to 4 guests, 2 Beds + American Sofa Bed, Split A/C, Private Bathroom with Water Heater, Kitchenette & Wi-Fi.')
+              ? (isAr ? 'المشربة · 2 سرير مريح وكنبة أمريكي، تكييف سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل وإنترنت واي فاي سريع.' : 'Mashraba · Up to 3 guests, 2 Beds + American Sofa Bed, Split A/C, Private Bathroom with Water Heater, Kitchenette & Wi-Fi.')
               : (isAr ? page.place.subtitle : 'Thoughtful essentials, with room to settle in.')
 
             return (

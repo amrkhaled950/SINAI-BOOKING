@@ -192,8 +192,8 @@ export const DEFAULT_APARTMENTS = [
   },
   {
     id: 'studio-mashraba',
-    title: 'Mashraba Family Studio (Up to 4 Guests)',
-    title_ar: 'ستوديو المشربة العائلي (يسع حتى 4 أفراد)',
+    title: 'Mashraba Family Studio (Up to 3 Guests)',
+    title_ar: 'ستوديو المشربة العائلي (يسع حتى 3 أفراد)',
     code: 'studio-mashraba',
     location: 'Dahab - Mashraba',
     location_ar: 'دهب - المشربة',
@@ -203,9 +203,9 @@ export const DEFAULT_APARTMENTS = [
     price_egp: 2500,
     monthly_usd: 1100,
     monthly_egp: 55000,
-    max_guests: 4,
-    description: 'Cozy family studio in prime Mashraba, Dahab. Accommodates up to 4 guests with 2 comfortable beds plus an American sofa bed, air conditioning, private bathroom with water heater, fully equipped kitchenette, and high-speed Wi-Fi.',
-    description_ar: 'ستوديو عائلي هادئ ومريح في قلب المشربة بدهب يسع حتى 4 أفراد. يضم 2 سرير مريح بالإضافة لكنبة أمريكي، تكييف هواء سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل، وإنترنت واي فاي سريع.',
+    max_guests: 3,
+    description: 'Cozy family studio in prime Mashraba, Dahab. Accommodates up to 3 guests with 2 comfortable beds plus an American sofa bed, air conditioning, private bathroom with water heater, fully equipped kitchenette, and high-speed Wi-Fi.',
+    description_ar: 'ستوديو عائلي هادئ ومريح في قلب المشربة بدهب يسع حتى 3 أفراد. يضم 2 سرير مريح بالإضافة لكنبة أمريكي، تكييف هواء سبليت، حمام خاص بسخان مياه، مطبخ مجهز متكامل، وإنترنت واي فاي سريع.',
     images: [
       '/images/studio-mashraba-1.jpg',
       '/images/studio-mashraba-2.jpg',
@@ -242,7 +242,7 @@ export const DEFAULT_APARTMENTS = [
       '/images/studio-mashraba-33.jpg'
     ],
     amenities: [
-      'Up to 4 Guests',
+      'Up to 3 Guests',
       '2 Beds + American Sofa Bed',
       'Air Conditioning',
       'Private Bathroom & Water Heater',
@@ -251,7 +251,7 @@ export const DEFAULT_APARTMENTS = [
       'Prime Mashraba Location'
     ],
     amenities_ar: [
-      'يسع حتى 4 أفراد',
+      'يسع حتى 3 أفراد',
       '2 سرير مريح + كنبة أمريكي',
       'تكييف هواء سبليت',
       'حمام خاص وسخان مياه',
