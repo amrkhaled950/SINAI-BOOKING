@@ -262,7 +262,7 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
             const sectionSubtitle = isChalet
               ? (isAr ? 'المشربة · حمام سباحة، تكييف، حمام خاص بشاور وسخان، شاشة LCD وتلاجة · فرد–فردين 2,000 جم | 3 أفراد 2,500 جم | 4 أفراد 3,000 جم.' : 'Mashraba · Swimming Pool, A/C, Bathroom/Shower/Heater, LCD TV & Fridge · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.')
               : isChalet2BR
-              ? (isAr ? 'المشربة · غرفة واحدة (فرد أو اثنين) 2,000 جم أو غرفتين منفصلتين (3–4 أفراد) 3,000 جم · تكييف، حمام/شاور/سخان، LCD، مطبخ، واي فاي.' : 'Mashraba · 1BR (1–2 guests): 2,000 EGP or 2 Separate BR (3–4 guests): 3,000 EGP · A/C, Bath/Shower/Heater, LCD TV, Kitchen & Wi-Fi.')
+              ? (isAr ? 'المشربة · غرفة (1–2 فرد) 2,000 جم أو غرفتين منفصلتين (3–4 أفراد) 3,000 جم · رأس السنة (27/12–1/1): غرفة 2,500 جم | غرفتين 3,500 جم.' : 'Mashraba · 1BR (1–2 guests): 2,000 EGP or 2 Separate BR (3–4 guests): 3,000 EGP · 27/12–1/1: 1BR 2,500 EGP | 2BR 3,500 EGP.')
               : isVilla
               ? (isAr ? 'المشربة · حمام سباحة خاص، جلسة برجولة مظللة بمرجيحة استرخاء، 3 غرف نوم مكيّفة، صالون معيشة واسع ومطبخ كامل بجزيرة طعام.' : 'Mashraba · Private Swimming Pool, Shaded Pergola Lounge with Swing Chair, 3 AC Bedrooms, Grand Salon & Fully Equipped Kitchen.')
               : isStudio2

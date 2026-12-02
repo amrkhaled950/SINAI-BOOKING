@@ -96,16 +96,28 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const [nationality, setNationality] = useState('egyptian') // 'egyptian' | 'foreign'
   const [guests, setGuests] = useState(2) // 1, 2, 3, 4
 
-  // Tiered pricing for Mashraba Chalets
+  const isHolidayNight = (dateObj) => dateObj.getMonth() === 11 && dateObj.getDate() >= 27
+
+  const isCheckInHoliday = (() => {
+    try {
+      const parts = (checkIn || '').split('-').map(Number)
+      if (parts.length !== 3) return false
+      return isHolidayNight(new Date(parts[0], parts[1] - 1, parts[2]))
+    } catch {
+      return false
+    }
+  })()
+
+  // Tiered pricing for Mashraba Chalets (including 27/12 - 1/1 New Year rates for chalet-mashraba-2br)
   const dailyPriceEgp = isChalet
     ? (guests >= 4 ? 3000 : guests === 3 ? 2500 : 2000)
     : isChalet2BR
-    ? (guests >= 3 ? 3000 : 2000)
+    ? (guests >= 3 ? (isCheckInHoliday ? 3500 : 3000) : (isCheckInHoliday ? 2500 : 2000))
     : baseDailyPriceEgp
   const dailyPriceUsd = isChalet
     ? (guests >= 4 ? 60 : guests === 3 ? 50 : 40)
     : isChalet2BR
-    ? (guests >= 3 ? 60 : 40)
+    ? (guests >= 3 ? (isCheckInHoliday ? 70 : 60) : (isCheckInHoliday ? 50 : 40))
     : baseDailyPriceUsd
   const [children, setChildren] = useState(0) // 0, 1, 2
   const [guestName, setGuestName] = useState('')
@@ -238,8 +250,33 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   }
 
   const nights = calculateNights()
-  const totUsd = stayType === 'monthly' ? monthlyPriceUsd : nights * dailyPriceUsd
-  const totEgp = stayType === 'monthly' ? monthlyPriceEgp : nights * dailyPriceEgp
+  const chalet2BrTotals = (() => {
+    if (!isChalet2BR || stayType === 'monthly') return null
+    try {
+      const parts = (checkIn || '').split('-').map(Number)
+      if (parts.length !== 3) return null
+      let sumEgp = 0
+      let sumUsd = 0
+      let holidayCount = 0
+      for (let i = 0; i < nights; i++) {
+        const d = new Date(parts[0], parts[1] - 1, parts[2] + i)
+        const holiday = isHolidayNight(d)
+        if (holiday) holidayCount++
+        sumEgp += guests >= 3 ? (holiday ? 3500 : 3000) : (holiday ? 2500 : 2000)
+        sumUsd += guests >= 3 ? (holiday ? 70 : 60) : (holiday ? 50 : 40)
+      }
+      return { sumEgp, sumUsd, holidayCount }
+    } catch {
+      return null
+    }
+  })()
+
+  const totUsd = stayType === 'monthly'
+    ? monthlyPriceUsd
+    : (chalet2BrTotals ? chalet2BrTotals.sumUsd : nights * dailyPriceUsd)
+  const totEgp = stayType === 'monthly'
+    ? monthlyPriceEgp
+    : (chalet2BrTotals ? chalet2BrTotals.sumEgp : nights * dailyPriceEgp)
 
   return (
     <div className="bg-[#FAF6EF] text-[#22211F] min-h-screen animate-in fade-in duration-300">
@@ -450,14 +487,22 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                 </div>
 
                 {isChalet2BR && stayType === 'daily' && (
-                  <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] flex flex-wrap items-center justify-between gap-1.5">
-                    <span className={guests <= 2 ? 'font-bold text-[#183B33]' : ''}>
-                      {isAr ? 'غرفة (1–2 فرد): 2,000 جم' : '1BR (1–2 guests): 2,000 EGP'}
-                    </span>
-                    <span className="text-[#D5CBB8]">•</span>
-                    <span className={guests >= 3 ? 'font-bold text-[#183B33]' : ''}>
-                      {isAr ? 'غرفتين منفصلتين (3–4 أفراد): 3,000 جم' : '2 Separate BR (3–4 guests): 3,000 EGP'}
-                    </span>
+                  <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] space-y-1.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <span className={guests <= 2 ? 'font-bold text-[#183B33]' : ''}>
+                        {isAr ? 'غرفة (1–2 فرد): 2,000 جم' : '1BR (1–2 guests): 2,000 EGP'}
+                      </span>
+                      <span className="text-[#D5CBB8]">•</span>
+                      <span className={guests >= 3 ? 'font-bold text-[#183B33]' : ''}>
+                        {isAr ? 'غرفتين منفصلتين (3–4 أفراد): 3,000 جم' : '2 Separate BR (3–4 guests): 3,000 EGP'}
+                      </span>
+                    </div>
+                    <div className="bg-[#FAF5ED] border border-[#E9DFCF] rounded-lg px-2.5 py-1.5 flex flex-wrap items-center justify-between gap-1 text-[10.5px] text-[#BA4B33] font-semibold">
+                      <span>{isAr ? '🎄 رأس السنة (27/12 – 1/1):' : '🎄 New Year (27/12 – 1/1):'}</span>
+                      <span>
+                        {isAr ? 'غرفة 2,500 جم · غرفتين 3,500 جم' : '1BR 2,500 EGP · 2BR 3,500 EGP'}
+                      </span>
+                    </div>
                   </div>
                 )}
 

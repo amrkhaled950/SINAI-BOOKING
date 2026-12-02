@@ -327,8 +327,8 @@ export const DEFAULT_APARTMENTS = [
     monthly_usd: 1200,
     monthly_egp: 60000,
     max_guests: 4,
-    description: 'Warm boho-styled chalet in Mashraba, Dahab available as 1 Bedroom (1–2 guests: 2,000 EGP) or 2 Separate Bedrooms (3–4 guests: 3,000 EGP). Equipped with air conditioning, private bathroom with shower & water heater, LCD TV, full kitchen, and high-speed Wi-Fi.',
-    description_ar: 'شاليه دافئ بتصميم بوهيمي أنيق في المشربة بدهب متاح بنظام غرفة واحدة (فرد أو اثنين: 2,000 جم) أو غرفتين منفصلتين (3 أو 4 أفراد: 3,000 جم). مجهز بتكييف هواء، حمام خاص بشاور وسخان، شاشة LCD، مطبخ كامل، وواي فاي سريع.',
+    description: 'Warm boho-styled chalet in Mashraba, Dahab available as 1 Bedroom (1–2 guests: 2,000 EGP) or 2 Separate Bedrooms (3–4 guests: 3,000 EGP). New Year rates (27/12–1/1): 1BR 2,500 EGP | 2BR 3,500 EGP. Equipped with A/C, bathroom/shower/water heater, LCD TV, full kitchen & Wi-Fi.',
+    description_ar: 'شاليه دافئ بتصميم بوهيمي أنيق في المشربة بدهب متاح بنظام غرفة واحدة (فرد أو اثنين: 2,000 جم) أو غرفتين منفصلتين (3 أو 4 أفراد: 3,000 جم). أسعار رأس السنة (27/12 – 1/1): غرفة 2,500 جم | غرفتين 3,500 جم. مجهز بتكييف، حمام/شاور/سخان، LCD، مطبخ وواي فاي.',
     images: [
       '/images/chalet-mashraba-2br-1.jpg',
       '/images/chalet-mashraba-2br-2.jpg',
