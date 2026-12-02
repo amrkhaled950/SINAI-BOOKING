@@ -100,6 +100,48 @@ const routes = [
     url: 'https://sinaibooking.com/rooms/studio-1'
   },
   {
+    path: 'room/chalet-mashraba',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/room/chalet-mashraba'
+  },
+  {
+    path: 'rooms/chalet-mashraba',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/rooms/chalet-mashraba'
+  },
+  {
+    path: 'room/chalet',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/room/chalet'
+  },
+  {
+    path: 'rooms/chalet',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/rooms/chalet'
+  },
+  {
+    path: 'room/room5',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/room/room5'
+  },
+  {
+    path: 'rooms/room5',
+    title: 'Mashraba Chalet with Pool (1–4 Guests) — Sinai Booking | شاليه مشربه بحمام سباحة دهب',
+    description: 'Poolside chalet in Mashraba, Dahab · A/C, Private Bathroom/Shower/Heater, LCD TV, Refrigerator & Swimming Pool · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-mashraba.jpg',
+    url: 'https://sinaibooking.com/rooms/room5'
+  },
+  {
     path: 'room/studio-2',
     title: '2BR Boho Stone House & Private Roof — Sinai Booking | بيت واستوديو بوهو دهب',
     description: 'Authentic 2BR boho stone house & private roof between Lighthouse & Assala · 2 AC Bedrooms, Garden & Fire Pit, Mountain Roof · $60 / 3,000 EGP. حتى 5 أفراد دهب.',

@@ -260,6 +260,58 @@ export const DEFAULT_APARTMENTS = [
       'موقع مميز في قلب المشربة'
     ],
     is_available: true,
+  },
+  {
+    id: 'chalet-mashraba',
+    title: 'Mashraba Chalet with Pool (1–4 Guests)',
+    title_ar: 'شاليه مشربه بحمام سباحة (من 1 إلى 4 أفراد)',
+    code: 'chalet-mashraba',
+    location: 'Dahab - Mashraba',
+    location_ar: 'دهب - المشربة',
+    badge: 'CHALET & SWIMMING POOL',
+    badge_ar: 'شاليه بحمام سباحة',
+    price_usd: 40,
+    price_egp: 2000,
+    monthly_usd: 1200,
+    monthly_egp: 60000,
+    max_guests: 4,
+    description: 'Poolside chalet in prime Mashraba, Dahab for 1 to 4 guests. Features air conditioning, private bathroom with shower & water heater, LCD TV, refrigerator, and direct swimming pool access. Rates: 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP per night.',
+    description_ar: 'شاليه مميز في المشربة بدهب بإطلالة مباشرة على حمام السباحة (يسع من فرد حتى 4 أفراد). مجهز بتكييف هواء، حمام خاص بشاور وسخان مياه، شاشة LCD، تلاجة، وحمام سباحة. الأسعار: فرد–فردين 2,000 جم | 3 أفراد 2,500 جم | 4 أفراد 3,000 جم / ليلة.',
+    images: [
+      '/images/chalet-mashraba-4.jpg',
+      '/images/chalet-mashraba-10.jpg',
+      '/images/chalet-mashraba-1.jpg',
+      '/images/chalet-mashraba-2.jpg',
+      '/images/chalet-mashraba-3.jpg',
+      '/images/chalet-mashraba-5.jpg',
+      '/images/chalet-mashraba-6.jpg',
+      '/images/chalet-mashraba-7.jpg',
+      '/images/chalet-mashraba-8.jpg',
+      '/images/chalet-mashraba-9.jpg',
+      '/images/chalet-mashraba-11.jpg',
+      '/images/chalet-mashraba-12.jpg',
+      '/images/chalet-mashraba-13.jpg',
+      '/images/chalet-mashraba-14.jpg'
+    ],
+    amenities: [
+      'Swimming Pool Access',
+      'Up to 4 Guests',
+      'Air Conditioning',
+      'Private Bathroom / Shower / Water Heater',
+      'LCD TV',
+      'Refrigerator',
+      'Prime Mashraba Location'
+    ],
+    amenities_ar: [
+      'حمام سباحة',
+      'يسع من فرد حتى 4 أفراد',
+      'تكييف هواء',
+      'حمام خاص / شاور / سخان',
+      'شاشة LCD',
+      'تلاجة',
+      'موقع مميز في المشربة'
+    ],
+    is_available: true,
   }
 ]
 

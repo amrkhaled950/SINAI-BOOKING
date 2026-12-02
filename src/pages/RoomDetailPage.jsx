@@ -50,8 +50,9 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
     ? (selectedApartment?.title_ar || selectedApartment?.title || 'استوديو دوبلكس مشربه')
     : (selectedApartment?.title || 'Mashraba duplex (Studio 1)')
   const roomCode = selectedApartment?.code || 'Studio 1'
-  const dailyPriceUsd = Number(selectedApartment?.price_usd) || 40
-  const dailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
+  const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
+  const baseDailyPriceUsd = Number(selectedApartment?.price_usd) || 40
+  const baseDailyPriceEgp = Number(selectedApartment?.price_egp) || 2000
   const monthlyPriceUsd = Number(selectedApartment?.monthly_usd) || 1200
   const monthlyPriceEgp = Number(selectedApartment?.monthly_egp) || 60000
   const maxGuests = Number(selectedApartment?.max_guests) || 2
@@ -85,7 +86,15 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const [checkIn, setCheckIn] = useState(() => getTodayStr())
   const [checkOut, setCheckOut] = useState(() => addDaysStr(getTodayStr(), 2))
   const [nationality, setNationality] = useState('egyptian') // 'egyptian' | 'foreign'
-  const [guests, setGuests] = useState(2) // 1, 2, 3
+  const [guests, setGuests] = useState(2) // 1, 2, 3, 4
+
+  // Tiered pricing for Mashraba Chalet (1-2 guests: 2000 EGP, 3 guests: 2500 EGP, 4 guests: 3000 EGP)
+  const dailyPriceEgp = isChalet
+    ? (guests >= 4 ? 3000 : guests === 3 ? 2500 : 2000)
+    : baseDailyPriceEgp
+  const dailyPriceUsd = isChalet
+    ? (guests >= 4 ? 60 : guests === 3 ? 50 : 40)
+    : baseDailyPriceUsd
   const [children, setChildren] = useState(0) // 0, 1, 2
   const [guestName, setGuestName] = useState('')
   const [guestPhone, setGuestPhone] = useState('')
@@ -427,6 +436,22 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                     {isAr ? `حتى ${maxGuests} أفراد` : `Max ${maxGuests} guests`}
                   </span>
                 </div>
+
+                {isChalet && stayType === 'daily' && (
+                  <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] flex flex-wrap items-center justify-between gap-1.5">
+                    <span className={guests <= 2 ? 'font-bold text-[#183B33]' : ''}>
+                      {isAr ? '1–2 فرد: 2,000 جم' : '1–2 guests: 2,000 EGP'}
+                    </span>
+                    <span className="text-[#D5CBB8]">•</span>
+                    <span className={guests === 3 ? 'font-bold text-[#183B33]' : ''}>
+                      {isAr ? '3 أفراد: 2,500 جم' : '3 guests: 2,500 EGP'}
+                    </span>
+                    <span className="text-[#D5CBB8]">•</span>
+                    <span className={guests >= 4 ? 'font-bold text-[#183B33]' : ''}>
+                      {isAr ? '4 أفراد: 3,000 جم' : '4 guests: 3,000 EGP'}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Booking Controls */}

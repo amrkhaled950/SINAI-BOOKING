@@ -47,9 +47,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
     return () => { isMounted = false }
   }, [])
 
-  // Order apartments: Mashraba Duplex (Studio 1) first, followed by 3BR Luxury Villa, 2BR Boho Stone House, then Mashraba Family Studio
+  // Order apartments: Mashraba Duplex (Studio 1) first, Mashraba Chalet second, followed by 3BR Luxury Villa, 2BR Boho Stone House, then Mashraba Family Studio
   const sortedApartments = [...apartments].sort((a, b) => {
-    const order = { 'studio-1': 1, 'villa-mashraba': 2, 'studio-2': 3, 'studio-mashraba': 4 }
+    const order = { 'studio-1': 1, 'chalet-mashraba': 2, 'villa-mashraba': 3, 'studio-2': 4, 'studio-mashraba': 5 }
     const orderA = order[a.code] || order[a.id] || 99
     const orderB = order[b.code] || order[b.id] || 99
     return orderA - orderB
@@ -122,14 +122,18 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                     <span className="w-2 h-2 rounded-full bg-[#BA4B33]"></span>
                     <span>
                       {isAr
-                        ? (apt.code === 'villa-mashraba'
+                        ? (apt.code === 'chalet-mashraba'
+                            ? 'شاليه مشربه بحمام سباحة'
+                            : apt.code === 'villa-mashraba'
                             ? 'فيلا المشربة بحمام سباحة'
                             : apt.code === 'studio-2'
                             ? 'بيت بوهو وروف (العصلة)'
                             : apt.code === 'studio-mashraba'
                             ? 'ستوديو المشربة العائلي'
                             : 'دوبلكس المشربة')
-                        : (apt.code === 'villa-mashraba'
+                        : (apt.code === 'chalet-mashraba'
+                            ? 'Mashraba Chalet & Pool'
+                            : apt.code === 'villa-mashraba'
                             ? '3BR Villa & Pool'
                             : apt.code === 'studio-2'
                             ? '2BR Boho Stone House'
@@ -218,6 +222,7 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
 
           {/* Render Each Apartment in the Luxury 2-Column Figma Layout */}
           {sortedApartments.map((apt, index) => {
+            const isChalet = apt.code === 'chalet-mashraba' || apt.id === 'chalet-mashraba'
             const isVilla = apt.code === 'villa-mashraba' || apt.id === 'villa-mashraba'
             const isStudio2 = apt.code === 'studio-2' || apt.id === 'studio-2'
             const isStudioMashraba = apt.code === 'studio-mashraba' || apt.id === 'studio-mashraba'
@@ -225,7 +230,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
             const previewThumbnails = (apt.images || []).slice(0, 6)
 
             // Section titles customized for each stay
-            const sectionTag = isVilla
+            const sectionTag = isChalet
+              ? (isAr ? 'المكان · شاليه مشربه بحمام سباحة' : 'THE PLACE · MASHRABA CHALET & POOL')
+              : isVilla
               ? (isAr ? 'المكان · فيلا المشربة الفاخرة بحمام سباحة' : 'THE PLACE · 3BR LUXURY VILLA & POOL')
               : isStudio2
               ? (isAr ? 'المكان · بيت بوهو حجري وروف خاص' : 'THE PLACE · 2BR BOHO STONE HOUSE')
@@ -233,7 +240,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               ? (isAr ? 'المكان · ستوديو المشربة العائلي' : 'THE PLACE · MASHRABA FAMILY STUDIO')
               : (isAr ? 'المكان · دوبلكس المشربة' : 'THE PLACE · MASHRABA DUPLEX')
 
-            const sectionTitle = isVilla
+            const sectionTitle = isChalet
+              ? (isAr ? 'شاليه مشربه بحمام سباحة (من 1 إلى 4 أفراد)' : 'Meet the Mashraba Chalet with Pool')
+              : isVilla
               ? (isAr ? (apt.title_ar || 'فيلا المشربة الفاخرة بحمام سباحة خاص') : (apt.title || 'Meet the 3BR Luxury Villa with Private Pool'))
               : isStudio2
               ? (isAr ? 'بيت واستوديو بوهو غرفتين وروف خاص' : 'Meet the 2BR Boho Stone House & Private Roof')
@@ -241,7 +250,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               ? (isAr ? 'ستوديو المشربة العائلي (يسع حتى 4 أفراد)' : 'Meet the Mashraba Family Studio')
               : (isAr ? (apt.title_ar || page.place.title) : (apt.title || page.place.title))
 
-            const sectionSubtitle = isVilla
+            const sectionSubtitle = isChalet
+              ? (isAr ? 'المشربة · حمام سباحة، تكييف، حمام خاص بشاور وسخان، شاشة LCD وتلاجة · فرد–فردين 2,000 جم | 3 أفراد 2,500 جم | 4 أفراد 3,000 جم.' : 'Mashraba · Swimming Pool, A/C, Bathroom/Shower/Heater, LCD TV & Fridge · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.')
+              : isVilla
               ? (isAr ? 'المشربة · حمام سباحة خاص، جلسة برجولة مظللة بمرجيحة استرخاء، 3 غرف نوم مكيّفة، صالون معيشة واسع ومطبخ كامل بجزيرة طعام.' : 'Mashraba · Private Swimming Pool, Shaded Pergola Lounge with Swing Chair, 3 AC Bedrooms, Grand Salon & Fully Equipped Kitchen.')
               : isStudio2
               ? (isAr ? 'بين اللايت هاوس والعصلة · غرفتين نوم مكيفتين، حديقة خاصة، كانون نار وروف ببرجولة خشبية وإطلالة جبلية.' : 'Between Lighthouse & Assala · 2 AC Bedrooms, Private Garden & Rooftop Mountain Views.')
@@ -358,9 +369,24 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                           )}
                         </div>
 
-                        {/* Feature Badges for Villa, Studio 2 or Studio 1 */}
+                        {/* Feature Badges for Chalet, Villa, Studio 2, Studio Mashraba or Studio 1 */}
                         <div className="flex flex-wrap gap-1.5 pt-1">
-                          {isVilla ? (
+                          {isChalet ? (
+                            <>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'حمام سباحة' : 'Swimming Pool'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'تكييف وشاشة LCD' : 'A/C & LCD TV'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'حمام / شاور / سخان' : 'Bath / Shower / Heater'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'تلاجة' : 'Refrigerator'}
+                              </span>
+                            </>
+                          ) : isVilla ? (
                             <>
                               <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
                                 {isAr ? 'حمام سباحة خاص' : 'Private Pool'}
