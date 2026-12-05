@@ -321,6 +321,40 @@ INSERT INTO public.apartments (
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 
+-- Seed Fanar Long-Term Rental (fanar-long-term)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'Long-Term Rental in Dahab – Fanar (1BR)',
+    'شقة إيجار شهري في دهب – الفنار (غرفة نوم واحدة)',
+    'fanar-long-term',
+    'Fanar – Dahab',
+    'الفنار – دهب',
+    'LONG-TERM RENTAL',
+    'إيجار شهري',
+    400, 20000, 400, 20000, 2,
+    'Enjoy comfortable living in one of Dahab’s best locations in Fanar – Dahab. Only 3 minutes walking distance to the beach, close to Eel Garden, 1 Bedroom with Air Conditioning, Bathroom & Shower, Hot Water, Wi-Fi, LCD TV, Refrigerator, Kitchen, and Washing Machine. 20,000 EGP / month.',
+    'استمتع بإقامة مريحة في واحدة من أفضل مناطق دهب في الفنار – دهب. على بُعد 3 دقائق مشياً من الشاطئ وبالقرب من إيل جاردن (Eel Garden). تضم غرفة نوم واحدة، تكييف هواء، حمام وشاور وسخان مياه، واي فاي، شاشة LCD، تلاجة، مطبخ، وغسالة ملابس. 20,000 جم / شهر.',
+    ARRAY[
+        '/images/fanar-longterm-8.jpg',
+        '/images/fanar-longterm-1.jpg',
+        '/images/fanar-longterm-5.jpg',
+        '/images/fanar-longterm-2.jpg',
+        '/images/fanar-longterm-3.jpg',
+        '/images/fanar-longterm-4.jpg',
+        '/images/fanar-longterm-6.jpg',
+        '/images/fanar-longterm-7.jpg',
+        '/images/fanar-longterm-9.jpg',
+        '/images/fanar-longterm-10.jpg',
+        '/images/fanar-longterm-11.jpg'
+    ],
+    ARRAY['3 Minutes Walk to Beach', 'Close to Eel Garden', '1 Bedroom', 'Air Conditioning', 'Bathroom & Shower', 'Hot Water', 'Wi-Fi', 'LCD TV', 'Refrigerator', 'Kitchen', 'Washing Machine'],
+    ARRAY['3 دقائق مشياً للشاطئ', 'بالقرب من إيل جاردن (Eel Garden)', 'غرفة نوم واحدة', 'تكييف هواء', 'حمام وشاور', 'سخان مياه', 'واي فاي', 'شاشة LCD', 'تلاجة', 'مطبخ', 'غسالة ملابس'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
 -- ==========================================================
 -- 2. جدول حجوزات الشقق والإقامة (Apartment Bookings)
 -- ==========================================================

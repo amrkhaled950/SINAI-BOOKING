@@ -48,12 +48,15 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
   }, [])
 
   // Order apartments: Studio 1 (1), Honeymoon & Family Chalet (2), Poolside Chalet (3), 1-2BR Chalet (4), Mashraba Family Studio (5), 3BR Luxury Villa (6), 2BR Boho Stone House (7)
-  const sortedApartments = [...apartments].sort((a, b) => {
-    const order = { 'studio-1': 1, 'chalet-mashraba-honeymoon': 2, 'chalet-mashraba': 3, 'chalet-mashraba-2br': 4, 'studio-mashraba': 5, 'villa-mashraba': 6, 'studio-2': 7 }
-    const orderA = order[a.code] || order[a.id] || 99
-    const orderB = order[b.code] || order[b.id] || 99
-    return orderA - orderB
-  })
+  // Exclude long-term rental units (shown in dedicated LONG-TERM RENTAL tab)
+  const sortedApartments = [...apartments]
+    .filter(a => a.badge !== 'LONG-TERM RENTAL' && a.code !== 'fanar-long-term' && a.id !== 'fanar-long-term')
+    .sort((a, b) => {
+      const order = { 'studio-1': 1, 'chalet-mashraba-honeymoon': 2, 'chalet-mashraba': 3, 'chalet-mashraba-2br': 4, 'studio-mashraba': 5, 'villa-mashraba': 6, 'studio-2': 7 }
+      const orderA = order[a.code] || order[a.id] || 99
+      const orderB = order[b.code] || order[b.id] || 99
+      return orderA - orderB
+    })
 
   const primaryApartment = sortedApartments[0] || DEFAULT_APARTMENTS[0]
 

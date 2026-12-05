@@ -2,6 +2,7 @@ export const translations = {
   en: {
     nav: {
       dahab: "Dahab Accommodation",
+      longTermRental: "LONG-TERM RENTAL",
       excursions: "Excursions",
       transportation: "Transportation",
       blog: "Blog",
@@ -532,6 +533,7 @@ export const translations = {
   ar: {
     nav: {
       dahab: "إقامة في دهب",
+      longTermRental: "LONG-TERM RENTAL",
       excursions: "رحلات",
       transportation: "مواصلات",
       blog: "المدونة",

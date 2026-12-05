@@ -53,6 +53,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
   const isChalet2BR = roomCode === 'chalet-mashraba-2br' || selectedApartment?.id === 'chalet-mashraba-2br'
   const isHoneymoonChalet = roomCode === 'chalet-mashraba-honeymoon' || selectedApartment?.id === 'chalet-mashraba-honeymoon'
+  const isLongTermOnly = roomCode === 'fanar-long-term' || selectedApartment?.id === 'fanar-long-term' || selectedApartment?.badge === 'LONG-TERM RENTAL'
   const isWhatsAppOnly =
     roomCode === 'studio-mashraba' ||
     selectedApartment?.id === 'studio-mashraba' ||
@@ -90,7 +91,12 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
     return `${year}-${month}-${day}`
   }
 
-  const [stayType, setStayType] = useState('daily') // 'daily' or 'monthly'
+  const [stayType, setStayType] = useState(() => (isLongTermOnly ? 'monthly' : 'daily')) // 'daily' or 'monthly'
+  useEffect(() => {
+    if (isLongTermOnly) {
+      setStayType('monthly')
+    }
+  }, [isLongTermOnly])
   const todayStr = getTodayStr()
   const [checkIn, setCheckIn] = useState(() => getTodayStr())
   const [checkOut, setCheckOut] = useState(() => addDaysStr(getTodayStr(), 2))
@@ -532,18 +538,20 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                   <label className="block text-xs font-semibold text-[#5A554E] uppercase tracking-wider mb-2">
                     {isAr ? 'نوع الإقامة' : 'Stay Duration Type'}
                   </label>
-                  <div className="grid grid-cols-2 gap-2 p-1 bg-white rounded-xl border border-[#E4DDD0]">
-                    <button
-                      type="button"
-                      onClick={() => setStayType('daily')}
-                      className={`py-2 px-3 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
-                        stayType === 'daily'
-                          ? 'bg-[#C8553D] text-white shadow-sm'
-                          : 'text-[#6C6963] hover:text-[#22211F]'
-                      }`}
-                    >
-                      {isAr ? 'إقامة يومية' : 'Daily Stay'}
-                    </button>
+                  <div className={`grid gap-2 p-1 bg-white rounded-xl border border-[#E4DDD0] ${isLongTermOnly ? 'grid-cols-1' : 'grid-cols-2'}`}>
+                    {!isLongTermOnly && (
+                      <button
+                        type="button"
+                        onClick={() => setStayType('daily')}
+                        className={`py-2 px-3 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                          stayType === 'daily'
+                            ? 'bg-[#C8553D] text-white shadow-sm'
+                            : 'text-[#6C6963] hover:text-[#22211F]'
+                        }`}
+                      >
+                        {isAr ? 'إقامة يومية' : 'Daily Stay'}
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setStayType('monthly')}

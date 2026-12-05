@@ -27,10 +27,12 @@ export default function Navbar({ lang, setLang, t, currentPage = 'home', onNavig
         { id: 'blog', label: t.nav.blog, page: 'blog' },
         { id: 'transportation', label: t.nav.transportation, page: 'transportation' },
         { id: 'excursions', label: t.nav.excursions, page: 'excursions' },
+        { id: 'long-term-rental', label: t.nav.longTermRental, page: 'long-term-rental' },
         { id: 'dahab', label: t.nav.dahab, page: 'dahab-accommodation' },
       ]
     : [
         { id: 'dahab', label: t.nav.dahab, page: 'dahab-accommodation' },
+        { id: 'long-term-rental', label: t.nav.longTermRental, page: 'long-term-rental' },
         { id: 'excursions', label: t.nav.excursions, page: 'excursions' },
         { id: 'transportation', label: t.nav.transportation, page: 'transportation' },
         { id: 'blog', label: t.nav.blog, page: 'blog' },

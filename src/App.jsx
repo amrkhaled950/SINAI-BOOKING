@@ -12,6 +12,7 @@ import CtaBanner from './components/CtaBanner'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import DahabAccommodationPage from './pages/DahabAccommodationPage'
+import LongTermRentalPage from './pages/LongTermRentalPage'
 import RoomDetailPage from './pages/RoomDetailPage'
 import ExcursionsPage from './pages/ExcursionsPage'
 import TransportationPage from './pages/TransportationPage'
@@ -24,6 +25,7 @@ import { DEFAULT_APARTMENTS } from './lib/supabase'
 const VALID_PAGES = [
   'home',
   'dahab-accommodation',
+  'long-term-rental',
   'room-detail',
   'excursions',
   'transportation',
@@ -37,6 +39,9 @@ function getApartmentFromUrl() {
   const hash = (window.location.hash || '').toLowerCase()
   const search = (window.location.search || '').toLowerCase()
 
+  if (path.includes('fanar-long-term') || hash.includes('fanar-long-term') || search.includes('fanar-long-term') || path.includes('fanar') || hash.includes('fanar') || search.includes('fanar')) {
+    return DEFAULT_APARTMENTS.find(a => a.code === 'fanar-long-term' || a.id === 'fanar-long-term') || DEFAULT_APARTMENTS[7]
+  }
   if (path.includes('chalet-mashraba-honeymoon') || hash.includes('chalet-mashraba-honeymoon') || search.includes('chalet-mashraba-honeymoon') || path.includes('honeymoon') || hash.includes('honeymoon') || search.includes('honeymoon') || path.includes('room7') || hash.includes('room7') || search.includes('room7')) {
     return DEFAULT_APARTMENTS.find(a => a.code === 'chalet-mashraba-honeymoon' || a.id === 'chalet-mashraba-honeymoon') || DEFAULT_APARTMENTS[6]
   }
@@ -230,6 +235,17 @@ export default function App() {
             selectedApartment={selectedApartment}
             onNavigateBack={() => navigate('dahab-accommodation')}
             onNavigateHome={() => navigate('home')}
+          />
+        ) : currentPage === 'long-term-rental' ? (
+          /* Dedicated Long-Term Rental Page */
+          <LongTermRentalPage
+            t={t}
+            lang={lang}
+            onNavigateHome={() => navigate('home')}
+            onSelectApartment={(apt) => {
+              setSelectedApartment(apt)
+              navigate('room-detail', null, apt)
+            }}
           />
         ) : currentPage === 'dahab-accommodation' ? (
           /* Dahab Accommodation Showcase Page */

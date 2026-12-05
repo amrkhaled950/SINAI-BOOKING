@@ -233,6 +233,27 @@ const routes = [
     url: 'https://sinaibooking.com/dahab-accommodation'
   },
   {
+    path: 'long-term-rental',
+    title: 'Long-Term Rental in Dahab — Sinai Booking | إيجار شهري في دهب',
+    description: 'Long-term monthly apartments in Dahab (Fanar — 3 min walk to beach, near Eel Garden). 1BR fully equipped with A/C, Kitchen, Fridge, Washer, Wi-Fi · 20,000 EGP/month.',
+    image: 'https://sinaibooking.com/images/og-long-term-rental.jpg',
+    url: 'https://sinaibooking.com/long-term-rental'
+  },
+  {
+    path: 'room/fanar-long-term',
+    title: 'Long-Term Rental in Dahab – Fanar (1BR) — Sinai Booking | إيجار شهري دهب الفنار',
+    description: 'Fanar – Dahab · 3 min walk to beach, close to Eel Garden · 1BR, A/C, Bathroom/Shower, Hot Water, Wi-Fi, LCD TV, Fridge, Kitchen, Washing Machine · 20,000 EGP / month.',
+    image: 'https://sinaibooking.com/images/og-long-term-rental.jpg',
+    url: 'https://sinaibooking.com/room/fanar-long-term'
+  },
+  {
+    path: 'rooms/fanar-long-term',
+    title: 'Long-Term Rental in Dahab – Fanar (1BR) — Sinai Booking | إيجار شهري دهب الفنار',
+    description: 'Fanar – Dahab · 3 min walk to beach, close to Eel Garden · 1BR, A/C, Bathroom/Shower, Hot Water, Wi-Fi, LCD TV, Fridge, Kitchen, Washing Machine · 20,000 EGP / month.',
+    image: 'https://sinaibooking.com/images/og-long-term-rental.jpg',
+    url: 'https://sinaibooking.com/rooms/fanar-long-term'
+  },
+  {
     path: 'excursions',
     title: 'Desert Jeep Safaris & Hikes from Dahab — Sinai Booking | رحلات سفاري سينا',
     description: 'Ancient rock carvings, canyon hikes, Nawamis tombs, Dragonhead Mountain and Hedoda sand dunes. رحلات جيب سفاري وهايكنج ومبيت تحت نجوم سينا.',
