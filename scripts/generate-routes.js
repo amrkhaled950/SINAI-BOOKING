@@ -170,6 +170,48 @@ const routes = [
     url: 'https://sinaibooking.com/rooms/room6'
   },
   {
+    path: 'room/chalet-mashraba-honeymoon',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/room/chalet-mashraba-honeymoon'
+  },
+  {
+    path: 'rooms/chalet-mashraba-honeymoon',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/rooms/chalet-mashraba-honeymoon'
+  },
+  {
+    path: 'room/honeymoon',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/room/honeymoon'
+  },
+  {
+    path: 'rooms/honeymoon',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/rooms/honeymoon'
+  },
+  {
+    path: 'room/room7',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/room/room7'
+  },
+  {
+    path: 'rooms/room7',
+    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
+    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
+    url: 'https://sinaibooking.com/rooms/room7'
+  },
+  {
     path: 'room/studio-2',
     title: '2BR Boho Stone House & Private Roof — Sinai Booking | بيت واستوديو بوهو دهب',
     description: 'Authentic 2BR boho stone house & private roof between Lighthouse & Assala · 2 AC Bedrooms, Garden & Fire Pit, Mountain Roof · $60 / 3,000 EGP. حتى 5 أفراد دهب.',

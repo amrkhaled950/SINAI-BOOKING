@@ -285,6 +285,42 @@ INSERT INTO public.apartments (
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 
+-- Seed Mashraba Honeymoon & Family Chalet (chalet-mashraba-honeymoon)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'Mashraba Honeymoon & Family Chalet (1–4 Guests)',
+    'شاليه مشربة لشهر العسل والعائلات (من 1 إلى 4 أفراد)',
+    'chalet-mashraba-honeymoon',
+    'Dahab - Mashraba',
+    'دهب - المشربة',
+    'HONEYMOON & FAMILY CHALET',
+    'شاليه شهر العسل والعائلات',
+    40, 2000, 1200, 60000, 4,
+    'Your perfect Dahab escape in Mashraba for honeymoon couples or family vacations. Features an elegant bedroom with two comfortable beds (King & Medium), cozy living room with stylish sofa, fully equipped kitchen, large refrigerator, washing machine, private bathroom with shower & heated water, A/C, and Wi-Fi. Rates: Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP per night.',
+    'شاليه مميز لشهر العسل والعائلات في قلب مشربة – دهب. يضم غرفة نوم مميزة بسريرين (سرير كينج وسرير متوسط)، صالة واسعة بكنبة مريحة، ديكور أنيق، مطبخ مجهز، تلاجة كبيرة، غسالة ملابس، حمام خاص وشاور وسخان، تكييف وواي فاي. الأسعار: سنجل/دبل 2,000 جم | ثلاثي 2,500 جم | رباعي 3,000 جم / ليلة.',
+    ARRAY[
+        '/images/chalet-honeymoon-3.jpg',
+        '/images/chalet-honeymoon-6.jpg',
+        '/images/chalet-honeymoon-1.jpg',
+        '/images/chalet-honeymoon-2.jpg',
+        '/images/chalet-honeymoon-4.jpg',
+        '/images/chalet-honeymoon-5.jpg',
+        '/images/chalet-honeymoon-7.jpg',
+        '/images/chalet-honeymoon-8.jpg',
+        '/images/chalet-honeymoon-9.jpg',
+        '/images/chalet-honeymoon-10.jpg',
+        '/images/chalet-honeymoon-11.jpg',
+        '/images/chalet-honeymoon-12.jpg',
+        '/images/chalet-honeymoon-13.jpg'
+    ],
+    ARRAY['King & Medium Size Beds', 'Cozy Living Room with Stylish Sofa', 'Fully Equipped Kitchen & Large Refrigerator', 'Washing Machine', 'Private Bathroom, Shower & Heated Water', 'Air Conditioning', 'Wi-Fi Connection', 'Prime Mashraba Location'],
+    ARRAY['غرفة نوم بسريرين (كينج + متوسط)', 'صالة واسعة بكنبة مريحة وديكور أنيق', 'مطبخ مجهز وتلاجة كبيرة', 'غسالة ملابس', 'حمام خاص وشاور وسخان', 'تكييف هواء', 'واي فاي سريع', 'موقع مميز في قلب مشربة – دهب'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
 -- ==========================================================
 -- 2. جدول حجوزات الشقق والإقامة (Apartment Bookings)
 -- ==========================================================

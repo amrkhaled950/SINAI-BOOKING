@@ -52,6 +52,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   const roomCode = selectedApartment?.code || 'Studio 1'
   const isChalet = roomCode === 'chalet-mashraba' || selectedApartment?.id === 'chalet-mashraba'
   const isChalet2BR = roomCode === 'chalet-mashraba-2br' || selectedApartment?.id === 'chalet-mashraba-2br'
+  const isHoneymoonChalet = roomCode === 'chalet-mashraba-honeymoon' || selectedApartment?.id === 'chalet-mashraba-honeymoon'
   const isWhatsAppOnly =
     roomCode === 'studio-mashraba' ||
     selectedApartment?.id === 'studio-mashraba' ||
@@ -109,12 +110,12 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
   })()
 
   // Tiered pricing for Mashraba Chalets (including 27/12 - 1/1 New Year rates for chalet-mashraba-2br)
-  const dailyPriceEgp = isChalet
+  const dailyPriceEgp = (isChalet || isHoneymoonChalet)
     ? (guests >= 4 ? 3000 : guests === 3 ? 2500 : 2000)
     : isChalet2BR
     ? (guests >= 3 ? (isCheckInHoliday ? 3500 : 3000) : (isCheckInHoliday ? 2500 : 2000))
     : baseDailyPriceEgp
-  const dailyPriceUsd = isChalet
+  const dailyPriceUsd = (isChalet || isHoneymoonChalet)
     ? (guests >= 4 ? 60 : guests === 3 ? 50 : 40)
     : isChalet2BR
     ? (guests >= 3 ? (isCheckInHoliday ? 70 : 60) : (isCheckInHoliday ? 50 : 40))
@@ -506,7 +507,7 @@ export default function RoomDetailPage({ t, lang, onNavigateBack, onNavigateHome
                   </div>
                 )}
 
-                {isChalet && stayType === 'daily' && (
+                {(isChalet || isHoneymoonChalet) && stayType === 'daily' && (
                   <div className="pt-2 border-t border-[#F0EAE1] text-[11px] text-[#5A554E] flex flex-wrap items-center justify-between gap-1.5">
                     <span className={guests <= 2 ? 'font-bold text-[#183B33]' : ''}>
                       {isAr ? '1–2 فرد: 2,000 جم' : '1–2 guests: 2,000 EGP'}

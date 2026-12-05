@@ -47,9 +47,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
     return () => { isMounted = false }
   }, [])
 
-  // Order apartments: Studio 1 (1), Poolside Chalet (2), 1-2BR Chalet (3), Mashraba Family Studio (4), 3BR Luxury Villa (5), 2BR Boho Stone House (6)
+  // Order apartments: Studio 1 (1), Honeymoon & Family Chalet (2), Poolside Chalet (3), 1-2BR Chalet (4), Mashraba Family Studio (5), 3BR Luxury Villa (6), 2BR Boho Stone House (7)
   const sortedApartments = [...apartments].sort((a, b) => {
-    const order = { 'studio-1': 1, 'chalet-mashraba': 2, 'chalet-mashraba-2br': 3, 'studio-mashraba': 4, 'villa-mashraba': 5, 'studio-2': 6 }
+    const order = { 'studio-1': 1, 'chalet-mashraba-honeymoon': 2, 'chalet-mashraba': 3, 'chalet-mashraba-2br': 4, 'studio-mashraba': 5, 'villa-mashraba': 6, 'studio-2': 7 }
     const orderA = order[a.code] || order[a.id] || 99
     const orderB = order[b.code] || order[b.id] || 99
     return orderA - orderB
@@ -122,7 +122,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                     <span className="w-2 h-2 rounded-full bg-[#BA4B33]"></span>
                     <span>
                       {isAr
-                        ? (apt.code === 'chalet-mashraba'
+                        ? (apt.code === 'chalet-mashraba-honeymoon'
+                            ? 'شاليه شهر العسل والعائلات'
+                            : apt.code === 'chalet-mashraba'
                             ? 'شاليه مشربه بحمام سباحة'
                             : apt.code === 'chalet-mashraba-2br'
                             ? 'شاليه مشربه (غرفة / غرفتين)'
@@ -133,7 +135,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                             : apt.code === 'studio-mashraba'
                             ? 'ستوديو المشربة العائلي'
                             : 'دوبلكس المشربة')
-                        : (apt.code === 'chalet-mashraba'
+                        : (apt.code === 'chalet-mashraba-honeymoon'
+                            ? 'Honeymoon & Family Chalet'
+                            : apt.code === 'chalet-mashraba'
                             ? 'Mashraba Chalet & Pool'
                             : apt.code === 'chalet-mashraba-2br'
                             ? 'Mashraba 1–2BR Chalet'
@@ -226,6 +230,7 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
 
           {/* Render Each Apartment in the Luxury 2-Column Figma Layout */}
           {sortedApartments.map((apt, index) => {
+            const isHoneymoonChalet = apt.code === 'chalet-mashraba-honeymoon' || apt.id === 'chalet-mashraba-honeymoon'
             const isChalet = apt.code === 'chalet-mashraba' || apt.id === 'chalet-mashraba'
             const isChalet2BR = apt.code === 'chalet-mashraba-2br' || apt.id === 'chalet-mashraba-2br'
             const isVilla = apt.code === 'villa-mashraba' || apt.id === 'villa-mashraba'
@@ -235,7 +240,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
             const previewThumbnails = (apt.images || []).slice(0, 6)
 
             // Section titles customized for each stay
-            const sectionTag = isChalet
+            const sectionTag = isHoneymoonChalet
+              ? (isAr ? 'المكان · شاليه مشربة لشهر العسل والعائلات' : 'THE PLACE · HONEYMOON & FAMILY CHALET')
+              : isChalet
               ? (isAr ? 'المكان · شاليه مشربه بحمام سباحة' : 'THE PLACE · MASHRABA CHALET & POOL')
               : isChalet2BR
               ? (isAr ? 'المكان · شاليه مشربه (غرفة أو غرفتين منفصلتين)' : 'THE PLACE · MASHRABA 1–2BR CHALET')
@@ -247,7 +254,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               ? (isAr ? 'المكان · ستوديو المشربة العائلي' : 'THE PLACE · MASHRABA FAMILY STUDIO')
               : (isAr ? 'المكان · دوبلكس المشربة' : 'THE PLACE · MASHRABA DUPLEX')
 
-            const sectionTitle = isChalet
+            const sectionTitle = isHoneymoonChalet
+              ? (isAr ? 'شاليه مشربة لشهر العسل والعائلات (1–4 أفراد)' : 'Meet the Mashraba Honeymoon & Family Chalet')
+              : isChalet
               ? (isAr ? 'شاليه مشربه بحمام سباحة (من 1 إلى 4 أفراد)' : 'Meet the Mashraba Chalet with Pool')
               : isChalet2BR
               ? (isAr ? 'شاليه مشربه — غرفة أو غرفتين منفصلتين (1–4 أفراد)' : 'Meet the Mashraba 1–2BR Chalet')
@@ -259,7 +268,9 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
               ? (isAr ? 'ستوديو المشربة العائلي (يسع حتى 3 أفراد)' : 'Meet the Mashraba Family Studio')
               : (isAr ? (apt.title_ar || page.place.title) : (apt.title || page.place.title))
 
-            const sectionSubtitle = isChalet
+            const sectionSubtitle = isHoneymoonChalet
+              ? (isAr ? 'المشربة · سرير كينج وسرير متوسط، صالة واسعة، مطبخ مجهز، تلاجة كبيرة، غسالة ملابس، تكييف وواي فاي · سنجل/دبل 2,000 جم | ثلاثي 2,500 جم | رباعي 3,000 جم.' : 'Mashraba · King & Medium Beds, Cozy Living Room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.')
+              : isChalet
               ? (isAr ? 'المشربة · حمام سباحة، تكييف، حمام خاص بشاور وسخان، شاشة LCD وتلاجة · فرد–فردين 2,000 جم | 3 أفراد 2,500 جم | 4 أفراد 3,000 جم.' : 'Mashraba · Swimming Pool, A/C, Bathroom/Shower/Heater, LCD TV & Fridge · 1–2 guests: 2,000 EGP | 3 guests: 2,500 EGP | 4 guests: 3,000 EGP.')
               : isChalet2BR
               ? (isAr ? 'المشربة · غرفة (1–2 فرد) 2,000 جم أو غرفتين منفصلتين (3–4 أفراد) 3,000 جم · رأس السنة (27/12–1/1): غرفة 2,500 جم | غرفتين 3,500 جم.' : 'Mashraba · 1BR (1–2 guests): 2,000 EGP or 2 Separate BR (3–4 guests): 3,000 EGP · 27/12–1/1: 1BR 2,500 EGP | 2BR 3,500 EGP.')
@@ -382,7 +393,22 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
 
                         {/* Feature Badges for Chalet, Villa, Studio 2, Studio Mashraba or Studio 1 */}
                         <div className="flex flex-wrap gap-1.5 pt-1">
-                          {isChalet ? (
+                          {isHoneymoonChalet ? (
+                            <>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'سرير كينج + متوسط' : 'King & Medium Beds'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'مطبخ وتلاجة كبيرة' : 'Kitchen & Large Fridge'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'غسالة ملابس' : 'Washing Machine'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'تكييف وواي فاي' : 'A/C & Wi-Fi'}
+                              </span>
+                            </>
+                          ) : isChalet ? (
                             <>
                               <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
                                 {isAr ? 'حمام سباحة' : 'Swimming Pool'}
