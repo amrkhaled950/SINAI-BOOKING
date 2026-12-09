@@ -395,6 +395,83 @@ INSERT INTO public.apartments (
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 
+-- Seed Eel Garden Sea View Studio with Swing (eel-garden-swing)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'Eel Garden Sea View Studio with Swing – Dahab (2BR)',
+    'استوديو إيل جاردن بإطلالة بحرية ومرجيحة – دهب (غرفتين نوم)',
+    'eel-garden-swing',
+    'Dahab - Eel Garden',
+    'دهب - إيل جاردن (Eel Garden)',
+    '2BR SEA VIEW & SWING',
+    'غرفتين بإطلالة بحر ومرجيحة',
+    50, 2700, 1100, 55000, 5,
+    'Special sea-view studio in Eel Garden, Dahab featuring its own hanging swing! Accommodates up to 5 guests across 2 bedrooms (1 King-size bed + 2 medium-sized beds), A/C, private bathroom with shower & heated water, comfortable sofa, Wi-Fi, English-style dining table, and equipped kitchen with mini bar.',
+    'استوديو مميز في إيل جاردن بدهب قريب من البحر مع مرجيحة معلّقة للاسترخاء! يستوعب حتى 5 أفراد في غرفتين نوم (سرير كبير King Size + سريرين متوسطين)، تكييف، حمام خاص بدش ومياه ساخنة، كنبة مريحة، واي فاي، ترابيزة سفرة، ومطبخ مجهز وميني بار.',
+    ARRAY[
+        '/images/eel-garden-swing-1.jpg',
+        '/images/eel-garden-swing-5.jpg',
+        '/images/eel-garden-swing-2.jpg',
+        '/images/eel-garden-swing-3.jpg',
+        '/images/eel-garden-swing-4.jpg',
+        '/images/eel-garden-swing-6.jpg',
+        '/images/eel-garden-swing-7.jpg',
+        '/images/eel-garden-swing-8.jpg',
+        '/images/eel-garden-swing-9.jpg',
+        '/images/eel-garden-swing-10.jpg',
+        '/images/eel-garden-swing-11.jpg',
+        '/images/eel-garden-swing-12.jpg',
+        '/images/eel-garden-swing-13.jpg',
+        '/images/eel-garden-swing-14.jpg',
+        '/images/eel-garden-swing-15.jpg'
+    ],
+    ARRAY['Sea View & Hanging Swing', 'Up to 5 Guests', '2 Bedrooms (1 King + 2 Medium Beds)', 'Air Conditioning', 'Private Bathroom with Shower & Heated Water', 'Comfortable Sofa & Swing', 'English-Style Dining Table', 'Equipped Kitchen & Mini Bar', 'Wi-Fi Internet'],
+    ARRAY['إطلالة بحرية ومرجيحة معلّقة', 'يستوعب حتى 5 أفراد', 'غرفتين نوم (سرير King + سريرين متوسطين)', 'تكييف هواء', 'حمام خاص بدش ومياه ساخنة', 'كنبة مريحة ومرجيحة للاسترخاء', 'ترابيزة سفرة بتصميم أنيق', 'مطبخ مجهز وميني بار', 'إنترنت واي فاي'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
+-- Seed Eel Garden Sea & Mountain View Studio (eel-garden-views)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'Eel Garden Sea & Mountain View Studio – Dahab (2BR)',
+    'استوديو إيل جاردن بإطلالة بحر وجبل – دهب (غرفتين نوم)',
+    'eel-garden-views',
+    'Dahab - Eel Garden',
+    'دهب - إيل جاردن (Eel Garden)',
+    '2BR SEA & MOUNTAIN VIEWS',
+    'غرفتين بإطلالة بحر وجبل',
+    50, 2700, 1100, 55000, 5,
+    'Stylish and comfortable 2-bedroom studio in Eel Garden, Dahab featuring fabulous sea and mountain views from its windows! Accommodates up to 5 guests (1 King-size bed + 2 medium-sized beds), A/C, private bathroom with shower & heated water, comfortable sofa, Wi-Fi, English-style dining table, and equipped kitchen with mini bar.',
+    'استوديو أنيق ومريح في إيل جاردن بدهب بإطلالة رائعة على البحر والجبال من الشبابيك! يستوعب حتى 5 أفراد في غرفتين نوم (سرير كبير King Size + سريرين متوسطين)، تكييف، حمام خاص بدش ومياه ساخنة، كنبة مريحة، واي فاي، ترابيزة سفرة بتصميم إنجليزي، ومطبخ مجهز وميني بار.',
+    ARRAY[
+        '/images/eel-garden-views-6.jpg',
+        '/images/eel-garden-views-1.jpg',
+        '/images/eel-garden-views-2.jpg',
+        '/images/eel-garden-views-3.jpg',
+        '/images/eel-garden-views-4.jpg',
+        '/images/eel-garden-views-5.jpg',
+        '/images/eel-garden-views-7.jpg',
+        '/images/eel-garden-views-8.jpg',
+        '/images/eel-garden-views-9.jpg',
+        '/images/eel-garden-views-10.jpg',
+        '/images/eel-garden-views-11.jpg',
+        '/images/eel-garden-views-12.jpg',
+        '/images/eel-garden-views-13.jpg',
+        '/images/eel-garden-views-14.jpg',
+        '/images/eel-garden-views-15.jpg',
+        '/images/eel-garden-views-16.jpg'
+    ],
+    ARRAY['Sea & Mountain Window Views', 'Up to 5 Guests', '2 Bedrooms (1 King + 2 Medium Beds)', 'Air Conditioning', 'Private Bathroom with Shower & Heated Water', 'Comfortable Sofa', 'English-Style Kitchen Dining Table', 'Equipped Kitchen & Mini Bar', 'Wi-Fi Internet'],
+    ARRAY['إطلالة رائعة على البحر والجبال', 'يستوعب حتى 5 أفراد', 'غرفتين نوم (سرير King + سريرين متوسطين)', 'تكييف هواء', 'حمام خاص بدش ومياه ساخنة', 'كنبة مريحة', 'ترابيزة سفرة بتصميم إنجليزي', 'مطبخ مجهز وميني بار', 'إنترنت واي فاي'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
 -- ==========================================================
 -- 2. جدول حجوزات الشقق والإقامة (Apartment Bookings)
 -- ==========================================================

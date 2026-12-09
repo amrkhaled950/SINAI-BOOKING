@@ -282,6 +282,34 @@ const routes = [
     url: 'https://sinaibooking.com/rooms/masterpiece'
   },
   {
+    path: 'room/eel-garden-swing',
+    title: 'Eel Garden Sea View Studio with Swing – Dahab (2BR) — Sinai Booking',
+    description: 'Sea-view studio in Eel Garden, Dahab with hanging swing · 2BR (King + 2 Medium beds), up to 5 guests, A/C, Heated Shower, Kitchen & Mini Bar · $50 / 2,700 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-eel-garden-swing.jpg',
+    url: 'https://sinaibooking.com/room/eel-garden-swing'
+  },
+  {
+    path: 'rooms/eel-garden-swing',
+    title: 'Eel Garden Sea View Studio with Swing – Dahab (2BR) — Sinai Booking',
+    description: 'Sea-view studio in Eel Garden, Dahab with hanging swing · 2BR (King + 2 Medium beds), up to 5 guests, A/C, Heated Shower, Kitchen & Mini Bar · $50 / 2,700 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-eel-garden-swing.jpg',
+    url: 'https://sinaibooking.com/rooms/eel-garden-swing'
+  },
+  {
+    path: 'room/eel-garden-views',
+    title: 'Eel Garden Sea & Mountain View Studio – Dahab (2BR) — Sinai Booking',
+    description: 'Stylish 2BR studio in Eel Garden, Dahab with sea & mountain views · King + 2 Medium beds, up to 5 guests, A/C, Heated Shower, Kitchen & Mini Bar · $50 / 2,700 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-eel-garden-views.jpg',
+    url: 'https://sinaibooking.com/room/eel-garden-views'
+  },
+  {
+    path: 'rooms/eel-garden-views',
+    title: 'Eel Garden Sea & Mountain View Studio – Dahab (2BR) — Sinai Booking',
+    description: 'Stylish 2BR studio in Eel Garden, Dahab with sea & mountain views · King + 2 Medium beds, up to 5 guests, A/C, Heated Shower, Kitchen & Mini Bar · $50 / 2,700 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-eel-garden-views.jpg',
+    url: 'https://sinaibooking.com/rooms/eel-garden-views'
+  },
+  {
     path: 'excursions',
     title: 'Desert Jeep Safaris & Hikes from Dahab — Sinai Booking | رحلات سفاري سينا',
     description: 'Ancient rock carvings, canyon hikes, Nawamis tombs, Dragonhead Mountain and Hedoda sand dunes. رحلات جيب سفاري وهايكنج ومبيت تحت نجوم سينا.',

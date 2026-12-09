@@ -39,6 +39,12 @@ function getApartmentFromUrl() {
   const hash = (window.location.hash || '').toLowerCase()
   const search = (window.location.search || '').toLowerCase()
 
+  if (path.includes('eel-garden-swing') || hash.includes('eel-garden-swing') || search.includes('eel-garden-swing')) {
+    return DEFAULT_APARTMENTS.find(a => a.code === 'eel-garden-swing' || a.id === 'eel-garden-swing') || DEFAULT_APARTMENTS[9]
+  }
+  if (path.includes('eel-garden-views') || hash.includes('eel-garden-views') || search.includes('eel-garden-views')) {
+    return DEFAULT_APARTMENTS.find(a => a.code === 'eel-garden-views' || a.id === 'eel-garden-views') || DEFAULT_APARTMENTS[10]
+  }
   if (path.includes('masterpiece') || hash.includes('masterpiece') || search.includes('masterpiece') || path.includes('eel-garden') || hash.includes('eel-garden') || search.includes('eel-garden')) {
     return DEFAULT_APARTMENTS.find(a => a.code === 'masterpiece-eel-garden' || a.id === 'masterpiece-eel-garden') || DEFAULT_APARTMENTS[8]
   }

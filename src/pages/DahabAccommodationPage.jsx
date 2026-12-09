@@ -47,12 +47,22 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
     return () => { isMounted = false }
   }, [])
 
-  // Order apartments: Studio 1 (1), The Masterpiece Eel Garden (2), Poolside Chalet (3), 1-2BR Chalet (4), Mashraba Family Studio (5), 3BR Luxury Villa (6), 2BR Boho Stone House (7)
+  // Order apartments: Studio 1 (1), The Masterpiece (2), Eel Garden Swing (3), Eel Garden Views (4), Poolside Chalet (5), 1-2BR Chalet (6), Mashraba Family Studio (7), 3BR Luxury Villa (8), 2BR Boho Stone House (9)
   // Exclude long-term rental units (shown in dedicated LONG-TERM RENTAL tab)
   const sortedApartments = [...apartments]
     .filter(a => a.badge !== 'LONG-TERM RENTAL' && a.code !== 'fanar-long-term' && a.id !== 'fanar-long-term' && a.code !== 'chalet-mashraba-honeymoon' && a.id !== 'chalet-mashraba-honeymoon')
     .sort((a, b) => {
-      const order = { 'studio-1': 1, 'masterpiece-eel-garden': 2, 'chalet-mashraba': 3, 'chalet-mashraba-2br': 4, 'studio-mashraba': 5, 'villa-mashraba': 6, 'studio-2': 7 }
+      const order = {
+        'studio-1': 1,
+        'masterpiece-eel-garden': 2,
+        'eel-garden-swing': 3,
+        'eel-garden-views': 4,
+        'chalet-mashraba': 5,
+        'chalet-mashraba-2br': 6,
+        'studio-mashraba': 7,
+        'villa-mashraba': 8,
+        'studio-2': 9
+      }
       const orderA = order[a.code] || order[a.id] || 99
       const orderB = order[b.code] || order[b.id] || 99
       return orderA - orderB
@@ -127,6 +137,10 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                       {isAr
                         ? (apt.code === 'masterpiece-eel-garden'
                             ? 'تحفتنا في دهب (Eel Garden)'
+                            : apt.code === 'eel-garden-swing'
+                            ? 'استوديو Eel Garden بمرجيحة'
+                            : apt.code === 'eel-garden-views'
+                            ? 'استوديو Eel Garden بحر وجبل'
                             : apt.code === 'chalet-mashraba'
                             ? 'شاليه مشربه بحمام سباحة'
                             : apt.code === 'chalet-mashraba-2br'
@@ -140,6 +154,10 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                             : 'دوبلكس المشربة')
                         : (apt.code === 'masterpiece-eel-garden'
                             ? 'The Masterpiece (Eel Garden)'
+                            : apt.code === 'eel-garden-swing'
+                            ? 'Eel Garden Studio & Swing'
+                            : apt.code === 'eel-garden-views'
+                            ? 'Eel Garden Sea & Mountain'
                             : apt.code === 'chalet-mashraba'
                             ? 'Mashraba Chalet & Pool'
                             : apt.code === 'chalet-mashraba-2br'
@@ -234,6 +252,8 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
           {/* Render Each Apartment in the Luxury 2-Column Figma Layout */}
           {sortedApartments.map((apt, index) => {
             const isMasterpiece = apt.code === 'masterpiece-eel-garden' || apt.id === 'masterpiece-eel-garden'
+            const isEelSwing = apt.code === 'eel-garden-swing' || apt.id === 'eel-garden-swing'
+            const isEelViews = apt.code === 'eel-garden-views' || apt.id === 'eel-garden-views'
             const isHoneymoonChalet = apt.code === 'chalet-mashraba-honeymoon' || apt.id === 'chalet-mashraba-honeymoon'
             const isChalet = apt.code === 'chalet-mashraba' || apt.id === 'chalet-mashraba'
             const isChalet2BR = apt.code === 'chalet-mashraba-2br' || apt.id === 'chalet-mashraba-2br'
@@ -246,6 +266,10 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
             // Section titles customized for each stay
             const sectionTag = isMasterpiece
               ? (isAr ? 'المكان · تحفتنا في دهب (Eel Garden)' : 'THE PLACE · THE MASTERPIECE EEL GARDEN')
+              : isEelSwing
+              ? (isAr ? 'المكان · استوديو EEL GARDEN بمرجيحة معلّقة' : 'THE PLACE · EEL GARDEN SEA VIEW & SWING')
+              : isEelViews
+              ? (isAr ? 'المكان · استوديو EEL GARDEN بحر وجبل' : 'THE PLACE · EEL GARDEN SEA & MOUNTAIN VIEWS')
               : isHoneymoonChalet
               ? (isAr ? 'المكان · شاليه مشربة لشهر العسل والعائلات' : 'THE PLACE · HONEYMOON & FAMILY CHALET')
               : isChalet
@@ -262,6 +286,10 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
 
             const sectionTitle = isMasterpiece
               ? (isAr ? 'تحفتنا في دهب | Eel Garden (غرفتين نوم وإطلالة بانورامية)' : 'The Masterpiece | Eel Garden, Dahab')
+              : isEelSwing
+              ? (isAr ? 'استوديو Eel Garden بإطلالة بحرية ومرجيحة – دهب' : 'Eel Garden Sea View Studio with Swing')
+              : isEelViews
+              ? (isAr ? 'استوديو Eel Garden بإطلالة بحر وجبل – دهب' : 'Eel Garden Sea & Mountain View Studio')
               : isHoneymoonChalet
               ? (isAr ? 'شاليه مشربة لشهر العسل والعائلات (1–4 أفراد)' : 'Meet the Mashraba Honeymoon & Family Chalet')
               : isChalet
@@ -278,6 +306,10 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
 
             const sectionSubtitle = isMasterpiece
               ? (isAr ? 'Eel Garden · غرفتين نوم (سرير King + 2 سرير متوسط)، 2 تراس بإطلالة بانورامية على البحر والجبال، تكييف، مراوح، حمام بمياه ساخنة ومجفف شعر، مطبخ وميني بار.' : 'Eel Garden · 2 Bedrooms (1 King + 2 Medium Beds), 2 Private Terraces with Sea & Mountain Views, A/C, Fans, Heated Bathroom, Hair Dryer, Kitchen, Mini Bar & Wi-Fi.')
+              : isEelSwing
+              ? (isAr ? 'Eel Garden · قريب من البحر ومرجيحة معلّقة، غرفتين نوم (King + 2 متوسط)، تكييف، حمام بدش ومياه ساخنة، ترابيزة سفرة، مطبخ وميني بار وواي فاي.' : 'Eel Garden · Sea view with hanging swing, 2 Bedrooms (1 King + 2 Medium), A/C, Heated Shower, English Dining Table, Equipped Kitchen, Mini Bar & Wi-Fi.')
+              : isEelViews
+              ? (isAr ? 'Eel Garden · إطلالة رائعة على البحر والجبال من الشبابيك، غرفتين نوم (King + 2 متوسط)، تكييف، حمام بدش ومياه ساخنة، ترابيزة سفرة، مطبخ وميني بار وواي فاي.' : 'Eel Garden · Sea & mountain window views, 2 Bedrooms (1 King + 2 Medium), A/C, Heated Shower, English Dining Table, Equipped Kitchen, Mini Bar & Wi-Fi.')
               : isHoneymoonChalet
               ? (isAr ? 'المشربة · سرير كينج وسرير متوسط، صالة واسعة، مطبخ مجهز، تلاجة كبيرة، غسالة ملابس، تكييف وواي فاي · سنجل/دبل 2,000 جم | ثلاثي 2,500 جم | رباعي 3,000 جم.' : 'Mashraba · King & Medium Beds, Cozy Living Room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.')
               : isChalet
@@ -410,6 +442,36 @@ export default function DahabAccommodationPage({ t, lang, onNavigateHome, onSele
                               </span>
                               <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
                                 {isAr ? '2 تراس بحر وجبل' : '2 Sea & Mountain Terraces'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'مطبخ وميني بار' : 'Kitchen & Mini Bar'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'تكييف وواي فاي' : 'A/C & Wi-Fi'}
+                              </span>
+                            </>
+                          ) : isEelSwing ? (
+                            <>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'مرجيحة معلّقة وإطلالة بحرية' : 'Sea View & Swing'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'غرفتين (King + 2 متوسط)' : '2BR (King + 2 Medium)'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'مطبخ وميني بار' : 'Kitchen & Mini Bar'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'تكييف وواي فاي' : 'A/C & Wi-Fi'}
+                              </span>
+                            </>
+                          ) : isEelViews ? (
+                            <>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'إطلالة بحر وجبل' : 'Sea & Mountain Views'}
+                              </span>
+                              <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
+                                {isAr ? 'غرفتين (King + 2 متوسط)' : '2BR (King + 2 Medium)'}
                               </span>
                               <span className="px-2.5 py-1 bg-white text-[#5A554E] text-[11px] font-medium rounded-lg border border-[#EAE1D1]">
                                 {isAr ? 'مطبخ وميني بار' : 'Kitchen & Mini Bar'}
