@@ -174,10 +174,14 @@ export default function LongTermRentalPage({ t, lang, onNavigateHome, onSelectAp
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-semibold tracking-[0.2em] text-[#C8553D] uppercase block">
-                      {isAr ? 'إيجار شهري · الفنار – دهب' : 'LONG-TERM RENTAL · FANAR – DAHAB'}
+                      {isAr
+                        ? `إيجار شهري · ${apt.location_ar || 'دهب'}`
+                        : `LONG-TERM RENTAL · ${(apt.location || 'Dahab').toUpperCase()}`}
                     </span>
                     <span className="px-2.5 py-0.5 bg-[#E8A94C] text-[#22211F] text-[11px] font-bold rounded-full">
-                      {isAr ? '3 دقائق للشاطئ · قرب Eel Garden' : '3 min to Beach · Near Eel Garden'}
+                      {apt.code === 'fanar-long-term'
+                        ? (isAr ? '3 دقائق للشاطئ · قرب Eel Garden' : '3 min to Beach · Near Eel Garden')
+                        : (isAr ? `حتى ${apt.max_guests || 4} أفراد · المشربة` : `Up to ${apt.max_guests || 4} guests · Mashraba`)}
                     </span>
                   </div>
                   <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-normal text-[#22211F] tracking-tight">

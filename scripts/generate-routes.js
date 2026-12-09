@@ -171,43 +171,43 @@ const routes = [
   },
   {
     path: 'room/chalet-mashraba-honeymoon',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/room/chalet-mashraba-honeymoon'
   },
   {
     path: 'rooms/chalet-mashraba-honeymoon',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/rooms/chalet-mashraba-honeymoon'
   },
   {
     path: 'room/honeymoon',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/room/honeymoon'
   },
   {
     path: 'rooms/honeymoon',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/rooms/honeymoon'
   },
   {
     path: 'room/room7',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/room/room7'
   },
   {
     path: 'rooms/room7',
-    title: 'Mashraba Honeymoon & Family Chalet (1–4 Guests) — Sinai Booking | شاليه مشربة لشهر العسل والعائلات',
-    description: 'Your perfect Dahab escape in Mashraba · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · Single–Double: 2,000 EGP | Triple: 2,500 EGP | Quad: 3,000 EGP.',
+    title: 'Mashraba Honeymoon & Family Chalet (Long-Term Rental) — Sinai Booking | شاليه مشربة إيجار شهري',
+    description: 'Long-term rental in Mashraba, Dahab · King & Medium beds, Cozy living room, Kitchen, Large Fridge, Washer, A/C & Wi-Fi · 20,000 EGP ($400) / month.',
     image: 'https://sinaibooking.com/images/og-chalet-honeymoon.jpg',
     url: 'https://sinaibooking.com/rooms/room7'
   },
