@@ -355,6 +355,46 @@ INSERT INTO public.apartments (
     TRUE
 ) ON CONFLICT (code) DO NOTHING;
 
+-- Seed The Masterpiece | Eel Garden, Dahab (masterpiece-eel-garden)
+INSERT INTO public.apartments (
+    title, title_ar, code, location, location_ar, badge, badge_ar,
+    price_usd, price_egp, monthly_usd, monthly_egp, max_guests,
+    description, description_ar, images, amenities, amenities_ar, is_available
+) VALUES (
+    'The Masterpiece | Eel Garden, Dahab (2BR Sea & Mountain View)',
+    'تحفتنا في دهب | Eel Garden (غرفتين نوم وإطلالة بانورامية على البحر والجبال)',
+    'masterpiece-eel-garden',
+    'Dahab - Eel Garden',
+    'دهب - إيل جاردن (Eel Garden)',
+    '2BR SEA & MOUNTAIN VIEW',
+    'غرفتين بإطلالة بحر وجبل',
+    58, 3150, 1300, 65000, 5,
+    'A panoramic Red Sea & mountain escape in Eel Garden, Dahab. Accommodates up to 5 guests across 2 comfortable bedrooms (1 King-size bed + 2 medium-size beds) with 2 private terraces overlooking the sea and mountains, A/C, fans, private bathroom with heated water, hair dryer, equipped kitchen, mini bar, comfortable sofa, LCD TV, and Wi-Fi.',
+    'إقامة استثنائية بإطلالة بانورامية على البحر الأحمر والجبال في إيل جاردن (Eel Garden) بدهب. تستوعب حتى 5 أفراد في غرفتين نوم (سرير King Size + 2 سرير متوسط)، مع 2 تراس خاص بإطلالة ساحرة، تكييف هواء، مراوح، حمام خاص بمياه ساخنة ومجفف شعر، مطبخ مجهز بالكامل، ميني بار، كنبة مريحة، شاشة LCD وإنترنت Wi-Fi.',
+    ARRAY[
+        '/images/masterpiece-7.jpg',
+        '/images/masterpiece-2.jpg',
+        '/images/masterpiece-8.jpg',
+        '/images/masterpiece-11.jpg',
+        '/images/masterpiece-1.jpg',
+        '/images/masterpiece-3.jpg',
+        '/images/masterpiece-4.jpg',
+        '/images/masterpiece-5.jpg',
+        '/images/masterpiece-6.jpg',
+        '/images/masterpiece-9.jpg',
+        '/images/masterpiece-10.jpg',
+        '/images/masterpiece-12.jpg',
+        '/images/masterpiece-13.jpg',
+        '/images/masterpiece-14.jpg',
+        '/images/masterpiece-15.jpg',
+        '/images/masterpiece-16.jpg',
+        '/images/masterpiece-17.jpg'
+    ],
+    ARRAY['Up to 5 Guests', '2 Bedrooms (1 King + 2 Medium Beds)', '2 Private Terraces (Sea & Mountain Views)', 'Air Conditioning & Fans', 'Private Bathroom with Heated Water & Hair Dryer', 'Equipped Kitchen & Mini Bar', 'Comfortable Sofa & LCD TV', 'Wi-Fi Internet', 'Prime Eel Garden Location'],
+    ARRAY['تستوعب حتى 5 أفراد', 'غرفتين نوم (سرير King + 2 سرير متوسط)', '2 تراس بإطلالة بانورامية على البحر والجبال', 'تكييف هواء ومراوح', 'حمام خاص بمياه ساخنة ومجفف شعر', 'مطبخ مجهز بالكامل وميني بار', 'كنبة مريحة وشاشة LCD', 'إنترنت Wi-Fi', 'موقع مميز في Eel Garden، دهب'],
+    TRUE
+) ON CONFLICT (code) DO NOTHING;
+
 -- ==========================================================
 -- 2. جدول حجوزات الشقق والإقامة (Apartment Bookings)
 -- ==========================================================

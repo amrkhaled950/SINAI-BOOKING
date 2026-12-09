@@ -39,6 +39,9 @@ function getApartmentFromUrl() {
   const hash = (window.location.hash || '').toLowerCase()
   const search = (window.location.search || '').toLowerCase()
 
+  if (path.includes('masterpiece') || hash.includes('masterpiece') || search.includes('masterpiece') || path.includes('eel-garden') || hash.includes('eel-garden') || search.includes('eel-garden')) {
+    return DEFAULT_APARTMENTS.find(a => a.code === 'masterpiece-eel-garden' || a.id === 'masterpiece-eel-garden') || DEFAULT_APARTMENTS[8]
+  }
   if (path.includes('fanar-long-term') || hash.includes('fanar-long-term') || search.includes('fanar-long-term') || path.includes('fanar') || hash.includes('fanar') || search.includes('fanar')) {
     return DEFAULT_APARTMENTS.find(a => a.code === 'fanar-long-term' || a.id === 'fanar-long-term') || DEFAULT_APARTMENTS[7]
   }

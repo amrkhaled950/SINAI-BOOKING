@@ -254,6 +254,34 @@ const routes = [
     url: 'https://sinaibooking.com/rooms/fanar-long-term'
   },
   {
+    path: 'room/masterpiece-eel-garden',
+    title: 'The Masterpiece | Eel Garden, Dahab (2BR Sea & Mountain View) — Sinai Booking',
+    description: 'Panoramic sea & mountain escape in Eel Garden, Dahab · 2BR (King + 2 Medium beds), up to 5 guests, 2 terraces, A/C, Kitchen, Mini Bar, Wi-Fi · $58 / 3,150 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-masterpiece.jpg',
+    url: 'https://sinaibooking.com/room/masterpiece-eel-garden'
+  },
+  {
+    path: 'rooms/masterpiece-eel-garden',
+    title: 'The Masterpiece | Eel Garden, Dahab (2BR Sea & Mountain View) — Sinai Booking',
+    description: 'Panoramic sea & mountain escape in Eel Garden, Dahab · 2BR (King + 2 Medium beds), up to 5 guests, 2 terraces, A/C, Kitchen, Mini Bar, Wi-Fi · $58 / 3,150 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-masterpiece.jpg',
+    url: 'https://sinaibooking.com/rooms/masterpiece-eel-garden'
+  },
+  {
+    path: 'room/masterpiece',
+    title: 'The Masterpiece | Eel Garden, Dahab (2BR Sea & Mountain View) — Sinai Booking',
+    description: 'Panoramic sea & mountain escape in Eel Garden, Dahab · 2BR (King + 2 Medium beds), up to 5 guests, 2 terraces, A/C, Kitchen, Mini Bar, Wi-Fi · $58 / 3,150 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-masterpiece.jpg',
+    url: 'https://sinaibooking.com/room/masterpiece'
+  },
+  {
+    path: 'rooms/masterpiece',
+    title: 'The Masterpiece | Eel Garden, Dahab (2BR Sea & Mountain View) — Sinai Booking',
+    description: 'Panoramic sea & mountain escape in Eel Garden, Dahab · 2BR (King + 2 Medium beds), up to 5 guests, 2 terraces, A/C, Kitchen, Mini Bar, Wi-Fi · $58 / 3,150 EGP per night.',
+    image: 'https://sinaibooking.com/images/og-masterpiece.jpg',
+    url: 'https://sinaibooking.com/rooms/masterpiece'
+  },
+  {
     path: 'excursions',
     title: 'Desert Jeep Safaris & Hikes from Dahab — Sinai Booking | رحلات سفاري سينا',
     description: 'Ancient rock carvings, canyon hikes, Nawamis tombs, Dragonhead Mountain and Hedoda sand dunes. رحلات جيب سفاري وهايكنج ومبيت تحت نجوم سينا.',
